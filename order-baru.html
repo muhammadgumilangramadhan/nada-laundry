@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Baru - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item active">Order Baru</a>
+                <a href="#" class="menu-item">Daftar Order</a>
+                <a href="#" class="menu-item">Pelanggan</a>
+                <a href="#" class="menu-item">Pengeluaran</a>
+                <a href="#" class="menu-item">Tutup Kas</a>
+                <a href="#" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA ORDER BARU -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Order Baru</h1>
+            </header>
+
+            <div class="order-layout">
+                <!-- FORM INPUT KIRI -->
+                <section class="form-card">
+                    <form id="newOrderForm">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Nama pelanggan</label>
+                                <input type="text" placeholder="Contoh: Pak Andri" value="Pak Andri">
+                            </div>
+                            <div class="input-group">
+                                <label>Berat (kg)</label>
+                                <input type="number" value="10">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Layanan</label>
+                                <select>
+                                    <option>Cuci + Setrika</option>
+                                    <option>Cuci Reguler</option>
+                                    <option>Express</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Parfum</label>
+                                <select>
+                                    <option>Green Tea</option>
+                                    <option>Molto</option>
+                                    <option>Sakura</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Tanggal masuk</label>
+                                <input type="date" value="2026-11-30">
+                            </div>
+                            <div class="input-group">
+                                <label>Perkiraan selesai</label>
+                                <input type="date" value="2026-12-01">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Metode bayar</label>
+                                <select>
+                                    <option>Tunai</option>
+                                    <option>QRIS / Transfer</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Diskon (%)</label>
+                                <input type="number" value="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Request tambahan</label>
+                            <textarea rows="3" placeholder="Contoh: Kemeja putih dipisah"></textarea>
+                        </div>
+
+                        <button type="button" class="btn-save">Simpan Order</button>
+                    </form>
+                </section>
+
+                <!-- RINGKASAN KANAN -->
+                <section class="summary-card">
+                    <h3>Ringkasan (otomatis)</h3>
+                    
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Berat</span>
+                            <strong>10 kg</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Harga per kg</span>
+                            <strong>Rp 7.000</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Parfum</span>
+                            <strong>Green Tea</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Masuk</span>
+                            <strong>30 Nov 2026</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Selesai</span>
+                            <strong>1 Des 2026</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Kasir</span>
+                            <strong>Siti</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <h2>Rp 70.000</h2>
+                    </div>
+
+                    <p class="note-text">Harga hanya contoh.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

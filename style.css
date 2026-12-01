@@ -341,3 +341,112 @@ tr:hover {
 .badge-warning { background: #fef3c7; color: #d97706; }
 .badge-success { background: #d1fae5; color: #059669; }
 .badge-info    { background: #e0e7ff; color: #4f46e5; }
+
+/* ==========================================
+   HALAMAN ORDER BARU
+   ========================================== */
+.order-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 25px;
+}
+
+.form-card, .summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.full-width {
+    grid-column: span 2;
+    margin-bottom: 20px;
+}
+
+.form-card select, .form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.btn-save {
+    background-color: #059669;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #047857;
+}
+
+/* Summary Card */
+.summary-card {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-card h3 {
+    color: #334155;
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.summary-details {
+    flex: 1;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.summary-total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #94a3b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #0f172a;
+}
+
+.summary-total h2 {
+    color: #059669;
+}
+
+.note-text {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-align: center;
+    font-style: italic;
+}
