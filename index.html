@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Bagian Kiri: Selamat Datang -->
+        <div class="welcome-section">
+            <h1>Aplikasi Kasir</h1>
+            <h2>Selamat datang di<br><span>Nada Laundry</span></h2>
+            <p>Catat order, stok, dan absensi dalam satu tempat.</p>
+        </div>
+
+        <!-- Bagian Kanan: Form Login -->
+        <div class="form-section">
+            <h3>Masuk</h3>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="kasirName">Nama kasir</label>
+                    <input type="text" id="kasirName" placeholder="Masukkan nama kasir" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+
+                <button type="submit" class="btn-login">Masuk</button>
+            </form>
+            
+            <p class="info-absen">Absen masuk tercatat otomatis saat kamu login.</p>
+        </div>
+    </div>
+
+</body>
+</html>

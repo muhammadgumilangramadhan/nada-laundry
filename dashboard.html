@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item active">Dashboard</a>
+                <a href="#" class="menu-item">Order Baru</a>
+                <a href="#" class="menu-item">Daftar Order</a>
+                <a href="#" class="menu-item">Pelanggan</a>
+                <a href="#" class="menu-item">Pengeluaran</a>
+                <a href="#" class="menu-item">Tutup Kas</a>
+                <a href="#" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA DASHBOARD -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Laporan Hari Ini</h1>
+            </header>
+
+            <!-- KARTU RINGKASAN KEUANGAN & BERAT -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p class="stat-label">Pemasukan</p>
+                    <h3 class="stat-value text-green">Rp 1.250.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Pengeluaran</p>
+                    <h3 class="stat-value text-red">Rp 320.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Laba bersih</p>
+                    <h3 class="stat-value text-blue">Rp 930.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Cucian masuk</p>
+                    <h3 class="stat-value">86 kg</h3>
+                </div>
+            </section>
+
+            <!-- STATUS PROGRES CUCIAN -->
+            <section class="progress-grid">
+                <div class="progress-card">
+                    <p>Antri</p>
+                    <h4>18 kg</h4>
+                </div>
+                <div class="progress-card">
+                    <p>Sedang diproses</p>
+                    <h4>32 kg</h4>
+                </div>
+                <div class="progress-card">
+                    <p>Selesai</p>
+                    <h4>36 kg</h4>
+                </div>
+            </section>
+
+            <!-- TABEL TRANSAKSI TERAKHIR -->
+            <section class="table-section">
+                <h2>Transaksi terakhir</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pelanggan</th>
+                                <th>Layanan</th>
+                                <th>Berat</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pak Andri</td>
+                                <td>Cuci + Setrika</td>
+                                <td>10 kg</td>
+                                <td>Rp 70.000</td>
+                                <td><span class="badge badge-warning">Diproses</span></td>
+                            </tr>
+                            <tr>
+                                <td>Bu Rina</td>
+                                <td>Cuci Reguler</td>
+                                <td>5 kg</td>
+                                <td>Rp 25.000</td>
+                                <td><span class="badge badge-success">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td>Mas Dedi</td>
+                                <td>Express</td>
+                                <td>3 kg</td>
+                                <td>Rp 27.000</td>
+                                <td><span class="badge badge-info">Antri</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
