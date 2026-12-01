@@ -540,3 +540,25 @@ tr:hover {
     justify-content: space-between;
     border: 1px solid #fecaca;
 }
+
+/* ==========================================
+   HALAMAN STOK BARANG
+   ========================================== */
+.text-warning { color: #d97706; }
+
+.shopping-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.shopping-list li {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border: 1px solid #fcd34d;
+    color: #78350f;
+    display: flex;
+    justify-content: space-between;
+}
