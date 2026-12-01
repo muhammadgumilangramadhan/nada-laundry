@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Keuntungan - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item active">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA ANALISIS KEUNTUNGAN -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Analisis Keuntungan (Bulan Ini)</h1>
+            </header>
+
+            <!-- METRIK UTAMA -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p class="stat-label">Harga rata-rata per kg</p>
+                    <h3 class="stat-value">Rp 5.550</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Biaya per kg (HPP)</p>
+                    <h3 class="stat-value text-red">Rp 1.540</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Laba per kg</p>
+                    <h3 class="stat-value text-green">Rp 4.010</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Titik impas</p>
+                    <h3 class="stat-value text-blue">30 kg/hari</h3>
+                </div>
+            </section>
+
+            <!-- RINCIAN BIAYA & KESIMPULAN -->
+            <div class="order-layout" style="grid-template-columns: 1fr 1fr 1.2fr;">
+                <!-- BIAYA VARIABEL -->
+                <section class="form-card">
+                    <h3 style="border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 15px;">
+                        Biaya variabel per kg
+                    </h3>
+                    <div class="cost-row"><span>Deterjen</span><strong>Rp 300</strong></div>
+                    <div class="cost-row"><span>Parfum</span><strong>Rp 200</strong></div>
+                    <div class="cost-row"><span>Air</span><strong>Rp 200</strong></div>
+                    <div class="cost-total"><span>Total</span><strong>Rp 700</strong></div>
+                </section>
+
+                <!-- BIAYA TETAP -->
+                <section class="form-card">
+                    <h3 style="border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 15px;">
+                        Biaya tetap per bulan
+                    </h3>
+                    <div class="cost-row"><span>Gaji</span><strong>Rp 2.500.000</strong></div>
+                    <div class="cost-row"><span>Sewa</span><strong>Rp 1.200.000</strong></div>
+                    <div class="cost-row"><span>Listrik dasar</span><strong>Rp 600.000</strong></div>
+                    <div class="cost-total"><span>Total</span><strong>Rp 4.300.000</strong></div>
+                </section>
+
+                <!-- KESIMPULAN -->
+                <section class="form-card" style="background: #ecfdf5; border-color: #a7f3d0; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="text-align: center;">
+                        <span class="badge badge-success" style="font-size: 1.2rem; padding: 8px 20px; margin-bottom: 15px; display: inline-block;">
+                            Untung
+                        </span>
+                        <h3 style="color: #065f46; margin-bottom: 10px;">Kesimpulan</h3>
+                        <p style="color: #047857; line-height: 1.6; font-size: 1.05rem;">
+                            Bulan ini <strong>5.120 kg</strong>, jauh di atas titik impas <strong>887 kg</strong>. Harga masih aman.
+                        </p>
+                        <p class="note-text" style="margin-top: 30px;">Semua angka contoh.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
