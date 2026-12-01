@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Order - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item active">Daftar Order</a>
+                <a href="#" class="menu-item">Pelanggan</a>
+                <a href="#" class="menu-item">Pengeluaran</a>
+                <a href="#" class="menu-item">Tutup Kas</a>
+                <a href="#" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA DAFTAR ORDER -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Daftar Order</h1>
+            </header>
+
+            <!-- FILTER TABS -->
+            <div class="filter-tabs">
+                <button class="tab-btn active">Semua (24)</button>
+                <button class="tab-btn">Antri (4)</button>
+                <button class="tab-btn">Diproses (9)</button>
+                <button class="tab-btn">Siap diambil (7)</button>
+                <button class="tab-btn">Belum bayar (3)</button>
+            </div>
+
+            <!-- TABEL DAFTAR ORDER -->
+            <section class="table-section">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nota</th>
+                                <th>Pelanggan</th>
+                                <th>Parfum</th>
+                                <th>Berat</th>
+                                <th>Selesai</th>
+                                <th>Status</th>
+                                <th>Bayar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-bold">#0012</td>
+                                <td>Pak Andri</td>
+                                <td>Green Tea</td>
+                                <td>10 kg</td>
+                                <td>1 Des</td>
+                                <td><span class="badge badge-warning">Disetrika</span></td>
+                                <td><span class="badge badge-success">Lunas</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">#0011</td>
+                                <td>Bu Rina</td>
+                                <td>Molto</td>
+                                <td>5 kg</td>
+                                <td>30 Nov</td>
+                                <td><span class="badge badge-info">Siap diambil</span></td>
+                                <td><span class="badge badge-danger">Belum</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">#0010</td>
+                                <td>Mas Dedi</td>
+                                <td>Sakura</td>
+                                <td>3 kg</td>
+                                <td>30 Nov</td>
+                                <td><span class="badge badge-secondary">Antri</span></td>
+                                <td><span class="badge badge-success">Lunas</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="helper-text">Status diubah karyawan tiap tahap: Antri, Dicuci, Disetrika, Siap diambil, Diambil.</p>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
