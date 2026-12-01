@@ -665,3 +665,31 @@ tr:hover {
     color: #1f2937;
     font-size: 1rem;
 }
+
+/* ==========================================
+   HALAMAN PENGATURAN HARGA
+   ========================================== */
+.form-card h3 {
+    color: #1e293b;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #0f172a;
+    background-color: #fff;
+    transition: border-color 0.2s;
+}
+
+.input-group input[type="number"]:focus {
+    border-color: #38bdf8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
