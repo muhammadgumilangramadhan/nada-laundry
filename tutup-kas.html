@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutup Kas - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item active">Tutup Kas</a>
+                <a href="#" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA TUTUP KAS -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Tutup Kas (Akhir Shift)</h1>
+            </header>
+
+            <div class="order-layout">
+                <!-- FORM PERHITUNGAN KAS -->
+                <section class="form-card">
+                    <div class="cash-summary-row">
+                        <span>Kas awal</span>
+                        <strong>Rp 200.000</strong>
+                    </div>
+                    <div class="cash-summary-row">
+                        <span>Penjualan tunai</span>
+                        <strong>Rp 850.000</strong>
+                    </div>
+                    <div class="cash-summary-row">
+                        <span>Transfer dan QRIS</span>
+                        <strong>Rp 400.000</strong>
+                    </div>
+                    
+                    <div class="cash-expected">
+                        <span>Kas seharusnya di laci</span>
+                        <h3>Rp 1.050.000</h3>
+                    </div>
+
+                    <form style="margin-top: 20px;">
+                        <div class="input-group">
+                            <label>Uang di laci (hasil hitung)</label>
+                            <input type="number" value="1040000">
+                        </div>
+
+                        <div class="selisih-box">
+                            <span>Selisih:</span>
+                            <strong class="text-red">Rp -10.000</strong>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Catatan</label>
+                            <textarea rows="2" placeholder="Alasan selisih (jika ada)..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn-save" style="background-color: #dc2626;">Tutup Kas</button>
+                    </form>
+                </section>
+
+                <!-- ORDER DIBATALKAN -->
+                <section class="table-section">
+                    <h2>Order dibatalkan hari ini</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nota</th>
+                                    <th>Oleh</th>
+                                    <th>Alasan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-bold">#0007</td>
+                                    <td>Siti</td>
+                                    <td>Pelanggan batal</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="helper-text">Order tidak bisa dihapus, hanya dibatalkan dengan alasan.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

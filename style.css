@@ -507,3 +507,36 @@ tr:hover {
     font-size: 1.1rem;
     color: #374151;
 }
+
+/* ==========================================
+   HALAMAN TUTUP KAS
+   ========================================== */
+.cash-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f4f6;
+    color: #4b5563;
+}
+
+.cash-expected {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #1e3c72;
+    border: 1px solid #bfdbfe;
+}
+
+.selisih-box {
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #fecaca;
+}
