@@ -75,3 +75,36 @@ function hitungTotal() {
 window.onload = function() {
     hitungTotal();
 };
+
+// Fungsi menyimpan data ke localStorage dan pindah ke halaman struk
+function simpanDanCetak() {
+    // Ambil data dari form
+    const nama = document.querySelector('input[placeholder*="Andri"]').value || 'Pelanggan';
+    const berat = document.getElementById('input-berat').value || 0;
+    const layanan = document.getElementById('select-layanan').options[document.getElementById('select-layanan').selectedIndex].text;
+    const parfum = document.getElementById('select-parfum').options[document.getElementById('select-parfum').selectedIndex].text;
+    const tglMasuk = document.getElementById('input-tgl-masuk').value;
+    const tglSelesai = document.getElementById('input-tgl-selesai').value;
+    const catatan = document.querySelector('textarea').value || '-';
+    const total = document.getElementById('ringkasan-total').innerText;
+
+    // Buat objek data
+    const dataOrder = {
+        noNota: '#ORD-' + Math.floor(1000 + Math.random() * 9000),
+        nama: nama,
+        berat: berat,
+        layanan: layanan,
+        parfum: parfum,
+        masuk: tglMasuk,
+        selesai: tglSelesai,
+        catatan: catatan,
+        total: total,
+        hargaPerKg: document.getElementById('ringkasan-harga').innerText
+    };
+
+    // Simpan ke memori browser
+    localStorage.setItem('strukTerakhir', JSON.stringify(dataOrder));
+
+    // Pindah halaman
+    window.location.href = 'cetak-struk.html';
+}

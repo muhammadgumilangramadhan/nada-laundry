@@ -122,26 +122,27 @@
 
             <div class="struk-container">
                 <!-- KARTU STRUK (KIRI) -->
-                <div class="struk-card">
-                    <div class="struk-header">
-                        <h3>Nada Laundry</h3>
-                        <p>Nota #0012</p>
-                    </div>
-                    
-                    <div class="struk-row">Pelanggan: Pak Andri</div>
-                    <div class="struk-row">Layanan: Cuci + Setrika</div>
-                    <div class="struk-row">Berat: 10 kg x Rp 7.000</div>
-                    <div class="struk-row"><strong>Total: Rp 70.000</strong></div>
-                    <div class="struk-row">Parfum: Green Tea</div>
-                    <div class="struk-row">Masuk: 30 Nov 2026</div>
-                    <div class="struk-row">Selesai: 1 Des 2026</div>
-                    <div class="struk-row">Catatan: Kemeja putih dipisah</div>
-                    <div class="struk-row">Kasir: Siti</div>
-                    
-                    <div class="struk-footer">
-                        Terima kasih
-                    </div>
-                </div>
+                <!-- KARTU STRUK (KIRI) -->
+<div class="struk-card">
+    <div class="struk-header">
+        <h3>Nada Laundry</h3>
+        <p id="struk-nota">Nota #0012</p>
+    </div>
+    
+    <div class="struk-row">Pelanggan: <span id="struk-nama">Pak Andri</span></div>
+    <div class="struk-row">Layanan: <span id="struk-layanan">Cuci + Setrika</span></div>
+    <div class="struk-row">Berat: <span id="struk-berat">10 kg</span> x <span id="struk-harga">Rp 7.000</span></div>
+    <div class="struk-row"><strong>Total: <span id="struk-total">Rp 70.000</span></strong></div>
+    <div class="struk-row">Parfum: <span id="struk-parfum">Green Tea</span></div>
+    <div class="struk-row">Masuk: <span id="struk-masuk">30 Nov 2026</span></div>
+    <div class="struk-row">Selesai: <span id="struk-selesai">1 Des 2026</span></div>
+    <div class="struk-row">Catatan: <span id="struk-catatan">Kemeja putih dipisah</span></div>
+    <div class="struk-row">Kasir: Siti</div>
+    
+    <div class="struk-footer">
+        Terima kasih
+    </div>
+</div>
 
                 <!-- TOMBOL CETAK (KANAN) -->
                 <div class="btn-action-card">
@@ -150,6 +151,23 @@
             </div>
         </main>
     </div>
-
+<script>
+    // Baca data dari localStorage saat halaman struk dibuka
+    window.onload = function() {
+        const data = JSON.parse(localStorage.getItem('strukTerakhir'));
+        if (data) {
+            document.getElementById('struk-nota').innerText = 'Nota ' + data.noNota;
+            document.getElementById('struk-nama').innerText = data.nama;
+            document.getElementById('struk-layanan').innerText = data.layanan;
+            document.getElementById('struk-berat').innerText = data.berat + ' kg';
+            document.getElementById('struk-harga').innerText = data.hargaPerKg;
+            document.getElementById('struk-total').innerText = data.total;
+            document.getElementById('struk-parfum').innerText = data.parfum;
+            document.getElementById('struk-masuk').innerText = data.masuk;
+            document.getElementById('struk-selesai').innerText = data.selesai;
+            document.getElementById('struk-catatan').innerText = data.catatan;
+        }
+    };
+</script>
 </body>
 </html>
