@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Harga - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU SAMPING (SIDEBAR) -->
+    <div class="sidebar">
+        <div class="logo">Nada Laundry</div>
+        
+        <div class="menu-section">KASIR</div>
+        <a href="dashboard.html" class="menu-item">Dashboard</a>
+        <a href="order-baru.html" class="menu-item">Order Baru</a>
+        <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+        <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+        <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+        <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+        <a href="absensi.html" class="menu-item">Absensi</a>
+        
+        <div class="menu-section">GUDANG</div>
+        <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+        <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
+        
+        <div class="menu-section">OWNER</div>
+        <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+        <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+        <a href="pengaturan-harga.html" class="menu-item active">Pengaturan Harga</a>
+        
+        <div class="user-info">
+            <div>Kasir: Siti</div>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Masuk 08.00</div>
+            <a href="index.html" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; display: block; margin-top: 5px;">Keluar (Logout)</a>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA PENGATURAN HARGA -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Pengaturan Harga</h1>
+        </div>
+
+        <div class="order-layout">
+            <!-- FORM HARGA LAYANAN -->
+            <div class="form-card">
+                <h3>Harga Layanan (per kg)</h3>
+                
+                <div class="input-group">
+                    <label>Cuci + Setrika (Rp)</label>
+                    <input type="number" value="7000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Cuci Reguler (Rp)</label>
+                    <input type="number" value="5000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Express / Kilat (Rp)</label>
+                    <input type="number" value="10000">
+                </div>
+
+                <h3 style="margin-top: 30px;">Biaya Tambahan Parfum</h3>
+                
+                <div class="input-group">
+                    <label>Parfum Green Tea (Rp)</label>
+                    <input type="number" value="0">
+                </div>
+                
+                <div class="input-group">
+                    <label>Parfum Molto (Rp)</label>
+                    <input type="number" value="1000">
+                </div>
+
+                <div class="input-group">
+                    <label>Parfum Sakura (Rp)</label>
+                    <input type="number" value="1000">
+                </div>
+
+                <button class="btn-save">Simpan Perubahan</button>
+            </div>
+
+            <!-- RIWAYAT PERUBAHAN -->
+            <div class="summary-card">
+                <h3>Riwayat Perubahan</h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>01 Nov 2026</span>
+                        <span>Cuci + Setrika: Rp 6.500 → Rp 7.000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>15 Okt 2026</span>
+                        <span>Express: Rp 9.000 → Rp 10.000</span>
+                    </div>
+                </div>
+                <p class="note-text">Perubahan harga langsung berlaku untuk order baru berikutnya.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
