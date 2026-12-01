@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Owner - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="laporan-owner.html" class="menu-item active">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA LAPORAN OWNER -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Laporan Owner (Bulan Ini)</h1>
+            </header>
+
+            <!-- KARTU KEUANGAN BULANAN -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p class="stat-label">Pemasukan</p>
+                    <h3 class="stat-value text-green" style="font-size: 1.6rem;">Rp 28.400.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Pengeluaran</p>
+                    <h3 class="stat-value text-red">Rp 7.900.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Laba bersih</p>
+                    <h3 class="stat-value text-blue" style="font-size: 1.6rem;">Rp 20.500.000</h3>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label">Belum dibayar</p>
+                    <h3 class="stat-value text-warning">Rp 340.000</h3>
+                </div>
+            </section>
+
+            <!-- DETAIL ANALITIK -->
+            <div class="order-layout" style="grid-template-columns: 1.2fr 1fr 1fr;">
+                <!-- GRAFIK PEMASUKAN MINGGUAN -->
+                <section class="form-card">
+                    <h3 style="margin-bottom: 20px; color: #374151;">Pemasukan per minggu</h3>
+                    <div class="chart-placeholder">
+                        <div class="bar-container">
+                            <div class="bar" style="height: 60%;"></div>
+                            <span>Mg 1</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 85%;"></div>
+                            <span>Mg 2</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 70%;"></div>
+                            <span>Mg 3</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 95%;"></div>
+                            <span>Mg 4</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PARFUM TERLARIS -->
+                <section class="form-card">
+                    <h3 style="margin-bottom: 20px; color: #374151;">Parfum terlaris</h3>
+                    <div class="parfum-list">
+                        <div class="parfum-item">
+                            <span>Green Tea</span>
+                            <div class="progress-bg"><div class="progress-fill" style="width: 38%;"></div></div>
+                            <strong>38%</strong>
+                        </div>
+                        <div class="parfum-item">
+                            <span>Molto</span>
+                            <div class="progress-bg"><div class="progress-fill" style="width: 32%;"></div></div>
+                            <strong>32%</strong>
+                        </div>
+                        <div class="parfum-item">
+                            <span>Sakura</span>
+                            <div class="progress-bg"><div class="progress-fill" style="width: 20%;"></div></div>
+                            <strong>20%</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KEHADIRAN KARYAWAN -->
+                <section class="form-card">
+                    <h3 style="margin-bottom: 20px; color: #374151;">Kehadiran karyawan</h3>
+                    <div class="attendance-box">
+                        <p><strong>Siti:</strong> 26 hari hadir</p>
+                        <p><strong>Budi:</strong> 24 hari hadir</p>
+                    </div>
+                    <p class="note-text" style="margin-top: 40px;">Semua angka contoh.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
