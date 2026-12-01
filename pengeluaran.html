@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengeluaran - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item active">Pengeluaran</a>
+                <a href="#" class="menu-item">Tutup Kas</a>
+                <a href="#" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA PENGELUARAN -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Pengeluaran</h1>
+            </header>
+
+            <div class="order-layout">
+                <!-- FORM INPUT PENGELUARAN -->
+                <section class="form-card">
+                    <form>
+                        <div class="input-group">
+                            <label>Keperluan</label>
+                            <input type="text" placeholder="Contoh: Deterjen cair 10L">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Jumlah (Rp)</label>
+                            <input type="number" placeholder="Contoh: 150000">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Kategori</label>
+                            <select>
+                                <option>Bahan</option>
+                                <option>Listrik dan air</option>
+                                <option>Gaji</option>
+                                <option>Lain-lain</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-save">Simpan</button>
+                    </form>
+                </section>
+
+                <!-- DAFTAR PENGELUARAN HARI INI -->
+                <section class="table-section">
+                    <div class="expense-header">
+                        <h2>Pengeluaran hari ini: <span class="text-red">Rp 320.000</span></h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Keperluan</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Deterjen cair</td>
+                                    <td><span class="badge badge-info">Bahan</span></td>
+                                    <td class="text-bold">Rp 150.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Token listrik</td>
+                                    <td><span class="badge badge-warning">Listrik dan air</span></td>
+                                    <td class="text-bold">Rp 100.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Plastik kemasan</td>
+                                    <td><span class="badge badge-info">Bahan</span></td>
+                                    <td class="text-bold">Rp 70.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

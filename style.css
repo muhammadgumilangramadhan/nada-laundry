@@ -493,3 +493,17 @@ tr:hover {
     font-style: italic;
     text-align: center;
 }
+
+/* ==========================================
+   HALAMAN PENGELUARAN
+   ========================================== */
+.expense-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.expense-header h2 {
+    font-size: 1.1rem;
+    color: #374151;
+}
