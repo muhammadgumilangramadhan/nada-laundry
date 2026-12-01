@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Struk - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS khusus tampilan kartu struk seperti di gambar */
+        .struk-container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .struk-card {
+            background: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            color: #1f2937;
+        }
+        .struk-header {
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .struk-header h3 { margin: 0; font-size: 1.1rem; }
+        .struk-header p { margin: 5px 0 0 0; color: #6b7280; font-size: 0.9rem; }
+        
+        .struk-row {
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .struk-footer {
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 15px;
+            margin-top: 15px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .btn-action-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .btn-cetak {
+            background-color: #0d7688;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-cetak:hover { background-color: #0b5f6e; }
+
+        /* Sembunyikan sidebar saat cetak fisik */
+        @media print {
+            .sidebar, .btn-action-card, .content-header { display: none !important; }
+            .app-container { display: block !important; }
+            .main-content { padding: 0 !important; }
+            .struk-card { border: none; box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item active">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Cetak Struk</h1>
+            </header>
+
+            <div class="struk-container">
+                <!-- KARTU STRUK (KIRI) -->
+                <div class="struk-card">
+                    <div class="struk-header">
+                        <h3>Nada Laundry</h3>
+                        <p>Nota #0012</p>
+                    </div>
+                    
+                    <div class="struk-row">Pelanggan: Pak Andri</div>
+                    <div class="struk-row">Layanan: Cuci + Setrika</div>
+                    <div class="struk-row">Berat: 10 kg x Rp 7.000</div>
+                    <div class="struk-row"><strong>Total: Rp 70.000</strong></div>
+                    <div class="struk-row">Parfum: Green Tea</div>
+                    <div class="struk-row">Masuk: 30 Nov 2026</div>
+                    <div class="struk-row">Selesai: 1 Des 2026</div>
+                    <div class="struk-row">Catatan: Kemeja putih dipisah</div>
+                    <div class="struk-row">Kasir: Siti</div>
+                    
+                    <div class="struk-footer">
+                        Terima kasih
+                    </div>
+                </div>
+
+                <!-- TOMBOL CETAK (KANAN) -->
+                <div class="btn-action-card">
+                    <button class="btn-cetak" onclick="window.print()">Cetak Struk</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

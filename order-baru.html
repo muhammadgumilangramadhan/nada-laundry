@@ -19,24 +19,24 @@
                 <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item">Dashboard</a>
                 <a href="order-baru.html" class="menu-item active">Order Baru</a>
-                <a href="#" class="menu-item">Daftar Order</a>
-                <a href="#" class="menu-item">Pelanggan</a>
-                <a href="#" class="menu-item">Pengeluaran</a>
-                <a href="#" class="menu-item">Tutup Kas</a>
-                <a href="#" class="menu-item">Absensi</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
-                <a href="#" class="menu-item">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -63,25 +63,25 @@
                             </div>
                             <div class="input-group">
                                 <label>Berat (kg)</label>
-                                <input type="number" value="10">
+                                <input type="number" id="input-berat" value="10" oninput="hitungTotal()">
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="input-group">
                                 <label>Layanan</label>
-                                <select>
-                                    <option>Cuci + Setrika</option>
-                                    <option>Cuci Reguler</option>
-                                    <option>Express</option>
+                                <select id="select-layanan" onchange="hitungTotal()">
+                                    <option value="cuci-setrika">Cuci + Setrika</option>
+                                    <option value="cuci-reguler">Cuci Reguler</option>
+                                    <option value="express">Express</option>
                                 </select>
                             </div>
                             <div class="input-group">
                                 <label>Parfum</label>
-                                <select>
-                                    <option>Green Tea</option>
-                                    <option>Molto</option>
-                                    <option>Sakura</option>
+                                <select id="select-parfum" onchange="hitungTotal()">
+                                    <option value="greentea">Green Tea (Gratis)</option>
+                                    <option value="molto">Molto (+Rp 1.000/kg)</option>
+                                    <option value="sakura">Sakura (+Rp 1.000/kg)</option>
                                 </select>
                             </div>
                         </div>
@@ -89,11 +89,11 @@
                         <div class="form-row">
                             <div class="input-group">
                                 <label>Tanggal masuk</label>
-                                <input type="date" value="2026-11-30">
+                                <input type="date" id="input-tgl-masuk" value="2026-11-30" onchange="hitungTotal()">
                             </div>
                             <div class="input-group">
                                 <label>Perkiraan selesai</label>
-                                <input type="date" value="2026-12-01">
+                                <input type="date" id="input-tgl-selesai" value="2026-12-01" onchange="hitungTotal()">
                             </div>
                         </div>
 
@@ -107,7 +107,7 @@
                             </div>
                             <div class="input-group">
                                 <label>Diskon (%)</label>
-                                <input type="number" value="0">
+                                <input type="number" id="input-diskon" value="0" oninput="hitungTotal()">
                             </div>
                         </div>
 
@@ -127,23 +127,23 @@
                     <div class="summary-details">
                         <div class="summary-row">
                             <span>Berat</span>
-                            <strong>10 kg</strong>
+                            <strong id="ringkasan-berat">10 kg</strong>
                         </div>
                         <div class="summary-row">
                             <span>Harga per kg</span>
-                            <strong>Rp 7.000</strong>
+                            <strong id="ringkasan-harga">Rp 7.000</strong>
                         </div>
                         <div class="summary-row">
                             <span>Parfum</span>
-                            <strong>Green Tea</strong>
+                            <strong id="ringkasan-parfum">Green Tea</strong>
                         </div>
                         <div class="summary-row">
                             <span>Masuk</span>
-                            <strong>30 Nov 2026</strong>
+                            <strong id="ringkasan-masuk">30 Nov 2026</strong>
                         </div>
                         <div class="summary-row">
                             <span>Selesai</span>
-                            <strong>1 Des 2026</strong>
+                            <strong id="ringkasan-selesai">1 Des 2026</strong>
                         </div>
                         <div class="summary-row">
                             <span>Kasir</span>
@@ -153,14 +153,16 @@
 
                     <div class="summary-total">
                         <span>Total</span>
-                        <h2>Rp 70.000</h2>
+                        <h2 id="ringkasan-total">Rp 70.000</h2>
                     </div>
 
-                    <p class="note-text">Harga hanya contoh.</p>
+                    <p class="note-text">Harga otomatis terhitung.</p>
                 </section>
             </div>
         </main>
     </div>
 
+    <!-- PANGGIL JAVASCRIPT -->
+    <script src="script.js"></script>
 </body>
 </html>
