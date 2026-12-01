@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Karyawan - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- MENU SAMPING (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item active">Absensi</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="#" class="menu-item">Stok Barang</a>
+                <a href="#" class="menu-item">Stok Gudang</a>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="#" class="menu-item">Laporan Owner</a>
+                <a href="#" class="menu-item">Analisis Keuntungan</a>
+                <a href="#" class="menu-item">Pengaturan Harga</a>
+            </div>
+
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA ABSENSI -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Absensi Karyawan</h1>
+            </header>
+
+            <section class="table-section">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Login (masuk)</th>
+                                <th>Logout (keluar)</th>
+                                <th>Durasi</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-bold">Siti</td>
+                                <td>08.00</td>
+                                <td>–</td>
+                                <td>Berjalan</td>
+                                <td><span class="badge badge-success">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Budi</td>
+                                <td>08.15</td>
+                                <td>16.00</td>
+                                <td>7 j 45 m</td>
+                                <td><span class="badge badge-secondary">Pulang</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Rani</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td><span class="badge badge-danger">Belum hadir</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
