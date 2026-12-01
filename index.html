@@ -6,33 +6,30 @@
     <title>Login - Nada Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5;">
 
     <div class="login-container">
         <!-- Bagian Kiri: Selamat Datang -->
         <div class="welcome-section">
             <h1>Aplikasi Kasir</h1>
-            <h2>Selamat datang di<br><span>Nada Laundry</span></h2>
+            <h2>Selamat datang di <span>Nada Laundry</span></h2>
             <p>Catat order, stok, dan absensi dalam satu tempat.</p>
         </div>
 
         <!-- Bagian Kanan: Form Login -->
         <div class="form-section">
             <h3>Masuk</h3>
-            <form id="loginForm">
-                <div class="input-group">
-                    <label for="kasirName">Nama kasir</label>
-                    <input type="text" id="kasirName" placeholder="Masukkan nama kasir" required>
-                </div>
-                
-                <div class="input-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Masukkan password" required>
-                </div>
-
-                <button type="submit" class="btn-login">Masuk</button>
-            </form>
-            
+            <div class="input-group">
+                <label>Nama kasir</label>
+                <input type="text" placeholder="Masukkan nama">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Masukkan password">
+            </div>
+            <a href="dashboard.html" style="text-decoration: none;">
+                <button class="btn-login">Masuk</button>
+            </a>
             <p class="info-absen">Absen masuk tercatat otomatis saat kamu login.</p>
         </div>
     </div>
