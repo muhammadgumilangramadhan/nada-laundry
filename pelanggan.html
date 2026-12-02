@@ -9,12 +9,10 @@
 <body>
 
     <div class="app-container">
-        <!-- MENU SAMPING (SIDEBAR) -->
         <aside class="sidebar">
             <div class="brand">
                 <h2>Nada Laundry</h2>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item">Dashboard</a>
@@ -25,20 +23,17 @@
                 <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
                 <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item">Stok Barang</a>
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan</a>
             </div>
-
             <div class="user-profile">
                 <p><strong>Kasir: Siti</strong></p>
                 <p class="login-time">Masuk 08.00</p>
@@ -46,77 +41,83 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Data Pelanggan</h1>
+                <h1>Database Pelanggan</h1>
             </header>
 
             <section class="table-section">
-                <h2>Daftar Member / Pelanggan Aktif</h2>
+                <h3>Daftar Member & Pelanggan Aktif</h3>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
+                                <th>ID</th>
                                 <th>Nama Pelanggan</th>
+                                <th>No. Telepon / WA</th>
                                 <th>Total Order</th>
-                                <th>Total Belanja</th>
-                                <th>Terakhir Order</th>
-                                <th>Status</th>
+                                <th>Bergabung</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-pelanggan">
-                            <!-- Dimuat otomatis oleh JS -->
+                            <!-- Dimuat JS -->
                         </tbody>
                     </table>
                 </div>
+                <p class="helper-text">Klik tombol "Edit" untuk mengubah nama atau memperbarui nomor WhatsApp pelanggan.</p>
             </section>
         </main>
     </div>
 
     <script src="script.js"></script>
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
+        function muatDataPelanggan() {
             const tbody = document.getElementById('tbody-pelanggan');
-            const daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            let data = JSON.parse(localStorage.getItem('daftarPelanggan')) || [];
             
-            // Kelompokkan data berdasarkan nama pelanggan
-            const pelangganMap = {};
-            
-            daftar.forEach(item => {
-                const nama = item.nama.trim();
-                const nominal = parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
-                
-                if (!pelangganMap[nama]) {
-                    pelangganMap[nama] = {
-                        count: 0,
-                        totalUang: 0,
-                        terakhir: item.masuk
-                    };
-                }
-                pelangganMap[nama].count += 1;
-                pelangganMap[nama].totalUang += nominal;
-            });
-
-            const namaPelanggan = Object.keys(pelangganMap);
-
-            if (namaPelanggan.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data pelanggan.</td></tr>`;
-            } else {
-                namaPelanggan.forEach(nama => {
-                    const data = pelangganMap[nama];
-                    tbody.innerHTML += `
-                        <tr>
-                            <td class="text-bold">${nama}</td>
-                            <td>${data.count} kali</td>
-                            <td class="text-green">Rp ${data.totalUang.toLocaleString()}</td>
-                            <td>${data.terakhir}</td>
-                            <td><span class="badge badge-success">Aktif</span></td>
-                        </tr>
-                    `;
-                });
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px;">Belum ada data pelanggan tersimpan.</td></tr>`;
+                return;
             }
-        });
+
+            data.forEach((p, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="text-bold">${p.id}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.telp || '-'}</td>
+                        <td><span class="badge badge-success">${p.totalOrder}x Order</span></td>
+                        <td>${p.join}</td>
+                        <td>
+                            <button onclick="editPelanggan(${index})" style="background:#3b82f6; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.85rem;">✏️ Edit</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function editPelanggan(index) {
+            let data = JSON.parse(localStorage.getItem('daftarPelanggan')) || [];
+            const p = data[index];
+
+            const namaBaru = prompt("Edit Nama Pelanggan:", p.nama);
+            if (namaBaru === null) return; // Batal
+
+            const telpBaru = prompt("Edit Nomor Telepon / WA:", p.telp || '');
+            if (telpBaru === null) return; // Batal
+
+            // Simpan perubahan
+            data[index].nama = namaBaru.trim() || p.nama;
+            data[index].telp = telpBaru.trim() || '-';
+
+            localStorage.setItem('daftarPelanggan', JSON.stringify(data));
+            muatDataPelanggan();
+            alert("Data pelanggan berhasil diperbarui!");
+        }
+
+        window.addEventListener('DOMContentLoaded', muatDataPelanggan);
     </script>
 </body>
 </html>

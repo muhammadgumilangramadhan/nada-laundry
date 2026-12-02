@@ -34,9 +34,9 @@
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -85,8 +85,10 @@
         </main>
     </div>
 
+    <!-- PANGGIL SCRIPT.JS UTAMA -->
+    <script src="script.js"></script>
+
     <script>
-        // Data stok awal jika belum ada di localStorage
         const stokAwal = [
             { id: 1, nama: 'Deterjen Cair (Jerigen 5L)', stok: 8, satuan: 'Jerigen' },
             { id: 2, nama: 'Parfum Green Tea (Botol)', stok: 3, satuan: 'Botol' },
@@ -104,6 +106,7 @@
 
             const tbody = document.getElementById('tbody-stok');
             const listBelanja = document.getElementById('list-belanja');
+            if (!tbody || !listBelanja) return;
             
             tbody.innerHTML = '';
             listBelanja.innerHTML = '';
@@ -115,7 +118,6 @@
                 if (item.stok < 5) {
                     statusBadge = '<span class="badge badge-warning">Menipis</span>';
                     
-                    // Masukkan ke daftar belanja
                     listBelanja.innerHTML += `
                         <li>
                             <span><strong>${item.nama}</strong></span>
@@ -165,7 +167,8 @@
             }
         }
 
-        window.onload = muatStok;
+        // Gunakan DOMContentLoaded agar tidak bentrok dengan script.js
+        window.addEventListener('DOMContentLoaded', muatStok);
     </script>
 </body>
 </html>

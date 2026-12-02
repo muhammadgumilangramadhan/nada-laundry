@@ -34,9 +34,9 @@
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -98,15 +98,18 @@
         </main>
     </div>
 
+    <!-- PANGGIL SCRIPT.JS UTAMA -->
+    <script src="script.js"></script>
+
     <script>
         let uangSeharusnya = 0;
 
-        window.onload = function() {
+        function muatTutupKas() {
             // Hitung pemasukan
             const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
             let totalMasuk = 0;
             orders.forEach(item => {
-                totalMasuk += parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
+                totalMasuk += parseInt(String(item.total).replace(/[^0-9]/g, '')) || 0;
             });
 
             // Hitung pengeluaran
@@ -121,7 +124,7 @@
             document.getElementById('kas-pemasukan').innerText = 'Rp ' + totalMasuk.toLocaleString();
             document.getElementById('kas-pengeluaran').innerText = 'Rp ' + totalKeluar.toLocaleString();
             document.getElementById('kas-seharusnya').innerText = 'Rp ' + uangSeharusnya.toLocaleString();
-        };
+        }
 
         function hitungSelisih() {
             const fisik = parseInt(document.getElementById('input-fisik').value) || 0;
@@ -161,6 +164,9 @@
                 window.location.href = 'index.html';
             }
         }
+
+        // Gunakan DOMContentLoaded agar tidak bentrok dengan script.js
+        window.addEventListener('DOMContentLoaded', muatTutupKas);
     </script>
 </body>
 </html>

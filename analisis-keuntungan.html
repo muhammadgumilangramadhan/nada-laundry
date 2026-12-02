@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisis Keuntungan - Nada Laundry</title>
+    <title>Analisis Keuntungan & Arsip - Nada Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app-container">
-        <!-- MENU SAMPING (SIDEBAR) -->
         <aside class="sidebar">
             <div class="brand">
                 <h2>Nada Laundry</h2>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item">Dashboard</a>
@@ -25,20 +23,17 @@
                 <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
                 <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item">Stok Barang</a>
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item active">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item active">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan</a>
             </div>
-
             <div class="user-profile">
                 <p><strong>Kasir: Siti</strong></p>
                 <p class="login-time">Masuk 08.00</p>
@@ -46,96 +41,262 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Analisis Laba Rugi (Profit)</h1>
+                <h1>Arsip & Analisis Keuntungan Bulanan</h1>
             </header>
 
-            <div class="order-layout">
-                <!-- RINCIAN LABA -->
-                <section class="form-card">
-                    <h3>Kalkulasi Keuangan Real-Time</h3>
+            <!-- PANEL BACKUP & RESTORE -->
+            <section class="form-card" style="background: #eff6ff; border-left: 4px solid #3b82f6; margin-bottom: 30px;">
+                <h3 style="color: #1e3c72; margin-top: 0;">🛡️ Keamanan Data Jangka Panjang (Backup & Restore)</h3>
+                <p style="color: #4b5563; font-size: 0.95rem; margin-bottom: 15px;">
+                    Karena data tersimpan di browser, <strong>wajib lakukan backup secara berkala</strong>. Unduh file backup dan simpan di Google Drive/Flashdisk Anda.
+                </p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                    <button onclick="backupSemuaData()" style="background: #1e3c72; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                        📥 Unduh Backup Data (.JSON)
+                    </button>
                     
-                    <div class="cost-row">
-                        <span>Total Pendapatan (Omset Kotor)</span>
-                        <strong class="text-green" id="profit-omset">Rp 0</strong>
-                    </div>
-                    <div class="cost-row">
-                        <span>Total Biaya Pengeluaran Operasional</span>
-                        <strong class="text-red" id="profit-biaya">Rp 0</strong>
-                    </div>
-                    
-                    <div class="cost-total" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #1e3c72; font-size: 1.3rem;">
-                        <span><strong>LABA BERSIH (PROFIT)</strong></span>
-                        <strong class="text-blue" id="profit-bersih">Rp 0</strong>
-                    </div>
+                    <label style="background: #059669; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; display: inline-block;">
+                        📤 Pulihkan Data (Restore)
+                        <input type="file" id="file-restore" accept=".json" onchange="restoreData(event)" style="display: none;">
+                    </label>
 
-                    <div style="margin-top: 30px; background: #eff6ff; padding: 15px; border-radius: 8px; border: 1px solid #bfdbfe;">
-                        <p style="margin: 0; color: #1e40af; font-size: 0.9rem;">
-                            💡 <strong>Tips Owner:</strong> Usahakan margin laba bersih selalu berada di atas 40% dari total omset untuk menjaga kesehatan arus kas toko.
-                        </p>
-                    </div>
-                </section>
+                    <button onclick="exportCSV()" style="background: #d97706; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                        📊 Download Laporan Excel/CSV
+                    </button>
+                </div>
+            </section>
 
-                <!-- STATUS KESEHATAN BISNIS -->
-                <section class="summary-card">
-                    <h3>Indikator Kesehatan Finansial</h3>
-                    <div style="text-align: center; padding: 20px 0;">
-                        <div style="font-size: 4rem;" id="emoji-status">😊</div>
-                        <h3 style="margin: 10px 0 5px 0;" id="teks-status">SANGAT SEHAT</h3>
-                        <p style="color: #6b7280; font-size: 0.9rem;" id="desc-status">Pemasukan jauh melebihi pengeluaran operasional.</p>
-                    </div>
-                </section>
-            </div>
+            <!-- TABEL REKAP BULANAN -->
+            <section class="table-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="margin: 0;">Laporan Rekapitulasi Per Bulan</h3>
+                    <button onclick="tambahDataSimulasi()" style="background: #64748b; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">
+                        + Tambah Data Simulasi Bulan Lalu
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bulan / Tahun</th>
+                                <th>Total Berat (Kg)</th>
+                                <th>Pemasukan (Rp)</th>
+                                <th>Pengeluaran (Rp)</th>
+                                <th>Laba Bersih (Rp)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-rekap-bulanan">
+                            <!-- Dimuat JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="helper-text">Data dihitung otomatis berdasarkan tanggal masuk order dan tanggal pengeluaran yang tercatat.</p>
+            </section>
         </main>
     </div>
 
+    <script src="script.js"></script>
     <script>
-        window.onload = function() {
-            // 1. Hitung Omset
+        // Format bulan Indonesia
+        const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        function muatLaporanBulanan() {
             const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
-            let omset = 0;
-            orders.forEach(item => {
-                omset += parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
-            });
-
-            // 2. Hitung Pengeluaran
             const pengeluaran = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
-            let biaya = 0;
-            pengeluaran.forEach(item => {
-                biaya += parseInt(item.biaya) || 0;
+            
+            // Objek penampung rekap: key = "YYYY-MM"
+            const rekap = {};
+
+            // Proses Order (Pemasukan & Kg)
+            orders.forEach(item => {
+                if (!item.masuk) return;
+                const d = new Date(item.masuk);
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (!rekap[key]) {
+                    rekap[key] = { tahun: d.getFullYear(), bulan: d.getMonth(), pemasukan: 0, berat: 0, pengeluaran: 0 };
+                }
+
+                const uang = parseInt(String(item.total).replace(/[^0-9]/g, '')) || 0;
+                // Ambil angka berat
+                const b = parseFloat(String(item.berat).replace(/[^0-9.]/g, '')) || 0;
+
+                rekap[key].pemasukan += uang;
+                rekap[key].berat += b;
             });
 
-            // 3. Hitung Laba Bersih
-            const laba = omset - biaya;
+            // Proses Pengeluaran
+            pengeluaran.forEach(item => {
+                if (!item.tanggal) return;
+                const d = new Date(item.tanggal);
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-            document.getElementById('profit-omset').innerText = 'Rp ' + omset.toLocaleString();
-            document.getElementById('profit-biaya').innerText = 'Rp ' + biaya.toLocaleString();
-            document.getElementById('profit-bersih').innerText = 'Rp ' + laba.toLocaleString();
+                if (!rekap[key]) {
+                    rekap[key] = { tahun: d.getFullYear(), bulan: d.getMonth(), pemasukan: 0, berat: 0, pengeluaran: 0 };
+                }
 
-            // 4. Indikator Emoji
-            const emoji = document.getElementById('emoji-status');
-            const teks = document.getElementById('teks-status');
-            const desc = document.getElementById('desc-status');
+                const biaya = parseInt(item.biaya) || 0;
+                rekap[key].pengeluaran += biaya;
+            });
 
-            if (laba > 500000) {
-                emoji.innerText = '🚀';
-                teks.innerText = 'PROFIT TINGGI';
-                teks.className = 'text-green';
-                desc.innerText = 'Bisnis berkembang sangat pesat dan menguntungkan!';
-            } else if (laba >= 0) {
-                emoji.innerText = '😊';
-                teks.innerText = 'STABIL / POSITIF';
-                teks.className = 'text-blue';
-                desc.innerText = 'Keuangan dalam kondisi aman dan terkendali.';
-            } else {
-                emoji.innerText = '⚠️';
-                teks.innerText = 'DEFISIT / RUGI';
-                teks.className = 'text-red';
-                desc.innerText = 'Pengeluaran melebihi pemasukan. Segera evaluasi biaya operasional!';
+            // Urutkan key dari terbaru
+            const keysTerurut = Object.keys(rekap).sort().reverse();
+            const tbody = document.getElementById('tbody-rekap-bulanan');
+            tbody.innerHTML = '';
+
+            if (keysTerurut.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px;">Belum ada data transaksi tercatat.</td></tr>`;
+                return;
             }
-        };
+
+            keysTerurut.forEach(k => {
+                const r = rekap[k];
+                const laba = r.pemasukan - r.pengeluaran;
+                const isUntung = laba >= 0;
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="text-bold" style="font-size: 1.05rem;">${namaBulan[r.bulan]} ${r.tahun}</td>
+                        <td><strong>${r.berat.toFixed(1)}</strong> Kg</td>
+                        <td class="text-green">Rp ${r.pemasukan.toLocaleString()}</td>
+                        <td class="text-red">Rp ${r.pengeluaran.toLocaleString()}</td>
+                        <td class="${isUntung ? 'text-green' : 'text-red'}" style="font-weight: bold;">
+                            Rp ${laba.toLocaleString()}
+                        </td>
+                        <td>
+                            <span class="badge ${isUntung ? 'badge-success' : 'badge-danger'}">
+                                ${isUntung ? 'PROFIT' : 'DEFISIT'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- FITUR BACKUP DATA ---
+        function backupSemuaData() {
+            const backupObj = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                backupObj[key] = localStorage.getItem(key);
+            }
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            
+            const tgl = new Date().toISOString().slice(0, 10);
+            downloadAnchor.setAttribute("download", `Backup_NadaLaundry_${tgl}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            alert("Backup data berhasil diunduh! Simpan file ini dengan aman.");
+        }
+
+        // --- FITUR RESTORE DATA ---
+        function restoreData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const backupObj = JSON.parse(e.target.result);
+                    if (confirm("PERINGATAN: Tindakan ini akan menimpa seluruh data yang ada saat ini dengan data dari file backup. Lanjutkan?")) {
+                        localStorage.clear();
+                        Object.keys(backupObj).forEach(key => {
+                            localStorage.setItem(key, backupObj[key]);
+                        });
+                        muatLaporanBulanan();
+                        alert("Data berhasil dipulihkan sepenuhnya!");
+                        location.reload();
+                    }
+                } catch (err) {
+                    alert("File backup rusak atau format tidak sesuai!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // --- FITUR EXPORT CSV / EXCEL ---
+        function exportCSV() {
+            const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            if (orders.length === 0) {
+                alert("Belum ada data order untuk diexport!");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            // Header
+            csvContent += "No Nota,Pelanggan,Telepon,Layanan,Berat,Parfum,Tanggal Masuk,Tanggal Selesai,Total Bayar,Status\n";
+
+            orders.forEach(item => {
+                const baris = [
+                    `"${item.noNota}"`,
+                    `"${item.nama}"`,
+                    `"${item.telp || '-'}"`,
+                    `"${item.layanan}"`,
+                    `"${item.berat}"`,
+                    `"${item.parfum}"`,
+                    `"${item.masuk}"`,
+                    `"${item.selesai}"`,
+                    `"${String(item.total).replace(/[^0-9]/g, '')}"`,
+                    `"${item.status}"`
+                ].join(",");
+                csvContent += baris + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            
+            const tgl = new Date().toISOString().slice(0, 10);
+            link.setAttribute("download", `Laporan_Order_NadaLaundry_${tgl}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        // --- SIMULASI DATA BULAN LALU (Untuk Tes Tampilan) ---
+        function tambahDataSimulasi() {
+            const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            const pengeluaran = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
+
+            // Tambah order bulan lalu
+            orders.push({
+                noNota: '#ORD-9991',
+                nama: 'Simulasi Budi',
+                total: 'Rp 350.000',
+                berat: '50 kg',
+                masuk: '2026-11-15'
+            });
+            orders.push({
+                noNota: '#ORD-9992',
+                nama: 'Simulasi Ani',
+                total: 'Rp 420.000',
+                berat: '60 kg',
+                masuk: '2026-11-20'
+            });
+
+            // Tambah pengeluaran bulan lalu
+            pengeluaran.push({
+                keterangan: 'Gaji Karyawan November',
+                biaya: '500000',
+                tanggal: '2026-11-28'
+            });
+
+            localStorage.setItem('daftarOrder', JSON.stringify(orders));
+            localStorage.setItem('daftarPengeluaran', JSON.stringify(pengeluaran));
+            
+            muatLaporanBulanan();
+            alert("Data simulasi bulan November 2026 berhasil ditambahkan!");
+        }
+
+        window.addEventListener('DOMContentLoaded', muatLaporanBulanan);
     </script>
 </body>
 </html>

@@ -9,12 +9,10 @@
 <body>
 
     <div class="app-container">
-        <!-- MENU SAMPING (SIDEBAR) -->
         <aside class="sidebar">
             <div class="brand">
                 <h2>Nada Laundry</h2>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item active">Dashboard</a>
@@ -25,20 +23,17 @@
                 <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
                 <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item">Stok Barang</a>
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan</a>
             </div>
-
             <div class="user-profile">
                 <p><strong>Kasir: Siti</strong></p>
                 <p class="login-time">Masuk 08.00</p>
@@ -46,48 +41,46 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA DASHBOARD -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Laporan Hari Ini</h1>
+                <h1>Dashboard Kasir</h1>
             </header>
 
-            <!-- KARTU RINGKASAN KEUANGAN & BERAT -->
-            <section class="stats-grid">
+            <!-- KARTU STATISTIK -->
+            <div class="stats-grid">
                 <div class="stat-card">
-                    <p class="stat-label">Total Order Masuk</p>
-                    <h3 class="stat-value" id="dash-total-order">0</h3>
+                    <p>Total Order Masuk</p>
+                    <h2 id="dash-total-order">0</h2>
                 </div>
                 <div class="stat-card">
-                    <p class="stat-label">Total Pemasukan</p>
-                    <h3 class="stat-value text-green" id="dash-pendapatan">Rp 0</h3>
+                    <p>Pendapatan Hari Ini</p>
+                    <h2 id="dash-pendapatan" class="text-green">Rp 0</h2>
                 </div>
                 <div class="stat-card">
-                    <p class="stat-label">Sedang Diproses</p>
-                    <h3 class="stat-value text-blue" id="dash-diproses">0 cucian</h3>
+                    <p>Sedang Diproses</p>
+                    <h2 id="dash-diproses" class="text-warning">0 cucian</h2>
                 </div>
-                <div class="stat-card">
-                    <p class="stat-label">Status Sistem</p>
-                    <h3 class="stat-value text-green" style="font-size: 1.1rem;">Online</h3>
-                </div>
-            </section>
+            </div>
 
-            <!-- TABEL TRANSAKSI TERAKHIR -->
-            <section class="table-section">
-                <h2>Transaksi Terakhir</h2>
+            <!-- TABEL ANTREAN NOTIFIKASI WA -->
+            <section class="table-section" style="margin-top: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="margin: 0;">📲 Antrean Notifikasi WhatsApp (Cucian Selesai)</h3>
+                    <span style="font-size: 0.85rem; color: #6b7280;">Otomatis muncul saat status diubah ke "Selesai"</span>
+                </div>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>Nota</th>
-                                <th>Pelanggan</th>
+                                <th>Pelanggan & WA</th>
                                 <th>Layanan</th>
-                                <th>Total</th>
                                 <th>Status</th>
+                                <th>Aksi Notifikasi</th>
                             </tr>
                         </thead>
-                        <tbody id="dash-tbody">
-                            <!-- Dimuat otomatis -->
+                        <tbody id="tbody-dashboard-wa">
+                            <!-- Dimuat JS -->
                         </tbody>
                     </table>
                 </div>
@@ -96,33 +89,5 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-        // Tambahan skrip khusus untuk memuat tabel transaksi terakhir di dashboard
-        window.addEventListener('DOMContentLoaded', () => {
-            const tbody = document.getElementById('dash-tbody');
-            const daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
-            
-            if (daftar.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada transaksi.</td></tr>`;
-            } else {
-                // Ambil maksimal 5 transaksi terbaru
-                daftar.slice(0, 5).forEach(item => {
-                    let badge = 'badge-warning';
-                    if (item.status === 'Selesai') badge = 'badge-success';
-                    if (item.status === 'Diambil') badge = 'badge-secondary';
-                    
-                    tbody.innerHTML += `
-                        <tr>
-                            <td class="text-bold">${item.noNota}</td>
-                            <td>${item.nama}</td>
-                            <td>${item.layanan} (${item.berat}kg)</td>
-                            <td>${item.total}</td>
-                            <td><span class="badge ${badge}">${item.status}</span></td>
-                        </tr>
-                    `;
-                });
-            }
-        });
-    </script>
 </body>
 </html>

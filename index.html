@@ -21,18 +21,28 @@
             <h3>Masuk</h3>
             <div class="input-group">
                 <label>Nama kasir</label>
-                <input type="text" placeholder="Masukkan nama">
+                <input type="text" id="login-nama" placeholder="Masukkan nama">
             </div>
             <div class="input-group">
                 <label>Password</label>
                 <input type="password" placeholder="Masukkan password">
             </div>
             <a href="dashboard.html" style="text-decoration: none;">
-                <button class="btn-login">Masuk</button>
+                <button class="btn-login" onclick="prosesLogin()">Masuk</button>
             </a>
             <p class="info-absen">Absen masuk tercatat otomatis saat kamu login.</p>
         </div>
     </div>
-
+<script>
+    function prosesLogin() {
+        const nama = document.getElementById('login-nama').value.trim();
+        if (nama) {
+            localStorage.setItem('namaKasirAktif', nama);
+        } else {
+            localStorage.setItem('namaKasirAktif', 'Kasir');
+        }
+        window.location.href = 'dashboard.html';
+    }
+</script>
 </body>
 </html>

@@ -34,9 +34,9 @@
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -93,13 +93,14 @@
         </main>
     </div>
 
-    <script>
-        // Set tanggal hari ini otomatis
-        document.getElementById('input-tgl-pengeluaran').valueAsDate = new Date();
+    <!-- PANGGIL SCRIPT.JS UTAMA -->
+    <script src="script.js"></script>
 
+    <script>
         // Fungsi memuat data
         function muatPengeluaran() {
             const tbody = document.getElementById('tbody-pengeluaran');
+            if (!tbody) return;
             const data = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
             tbody.innerHTML = '';
 
@@ -146,7 +147,12 @@
             muatPengeluaran();
         }
 
-        window.onload = muatPengeluaran;
+        // Gunakan DOMContentLoaded agar tidak bentrok dengan script.js
+        window.addEventListener('DOMContentLoaded', function() {
+            const tglInput = document.getElementById('input-tgl-pengeluaran');
+            if (tglInput) tglInput.valueAsDate = new Date();
+            muatPengeluaran();
+        });
     </script>
 </body>
 </html>

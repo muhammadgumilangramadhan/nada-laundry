@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Nada Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Nada Laundry</h2>
+            </div>
+            <div class="menu-group">
+                <p class="menu-title">KASIR</p>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="order-baru.html" class="menu-item">Order Baru</a>
+                <a href="daftar-order.html" class="menu-item">Daftar Order</a>
+                <a href="pelanggan.html" class="menu-item">Pelanggan</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
+            </div>
+            <div class="menu-group">
+                <p class="menu-title">GUDANG</p>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
+            </div>
+            <div class="menu-group">
+                <p class="menu-title">OWNER</p>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item active">Pengaturan</a>
+            </div>
+            <div class="user-profile">
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
+                <a href="index.html" class="btn-logout">Keluar (Logout)</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Pengaturan Master Layanan & Parfum</h1>
+            </header>
+
+            <div class="order-layout">
+                <!-- KELOLA LAYANAN -->
+                <section class="form-card">
+                    <h3>Daftar Layanan Cucian</h3>
+                    <div class="table-container" style="margin-bottom: 20px;">
+                        <table>
+                            <thead>
+                                <tr><th>Nama Layanan</th><th>Harga</th><th>Satuan</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody id="tbody-master-layanan"></tbody>
+                        </table>
+                    </div>
+                    <h4>Tambah Layanan Baru</h4>
+                    <div class="input-group"><label>Nama Layanan</label><input type="text" id="new-layanan-nama" placeholder="Contoh: Cuci Karpet"></div>
+                    <div class="input-group"><label>Harga (Rp)</label><input type="number" id="new-layanan-harga" placeholder="15000"></div>
+                    <div class="input-group">
+                        <label>Satuan Hitung</label>
+                        <select id="new-layanan-satuan">
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="pasang">Pasang</option>
+                            <option value="pcs">Pcs / Satuan</option>
+                            <option value="meter">Meter</option>
+                        </select>
+                    </div>
+                    <button class="btn-save" onclick="tambahMasterLayanan()">+ Tambahkan Layanan</button>
+                </section>
+
+                <!-- KELOLA PARFUM -->
+                <section class="form-card">
+                    <h3>Daftar Varian Parfum</h3>
+                    <div class="table-container" style="margin-bottom: 20px;">
+                        <table>
+                            <thead>
+                                <tr><th>Nama Parfum</th><th>Biaya Tambahan</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody id="tbody-master-parfum"></tbody>
+                        </table>
+                    </div>
+                    <h4>Tambah Varian Parfum</h4>
+                    <div class="input-group"><label>Nama Parfum</label><input type="text" id="new-parfum-nama" placeholder="Contoh: Baccarat"></div>
+                    <div class="input-group"><label>Biaya Tambahan (Rp)</label><input type="number" id="new-parfum-biaya" placeholder="0 jika gratis"></div>
+                    <button class="btn-save" style="background-color: #059669;" onclick="tambahMasterParfum()">+ Tambahkan Parfum</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function muatTabelMaster() {
+            const tbodyLayanan = document.getElementById('tbody-master-layanan');
+            const tbodyParfum = document.getElementById('tbody-master-parfum');
+
+            const layanan = getMasterLayanan();
+            tbodyLayanan.innerHTML = '';
+            layanan.forEach((l, idx) => {
+                tbodyLayanan.innerHTML += `
+                    <tr>
+                        <td><strong>${l.nama}</strong></td>
+                        <td>Rp ${l.harga.toLocaleString()}</td>
+                        <td>/${l.satuan}</td>
+                        <td><button style="background:#ef4444; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="hapusMasterLayanan(${idx})">Hapus</button></td>
+                    </tr>`;
+            });
+
+            const parfum = getMasterParfum();
+            tbodyParfum.innerHTML = '';
+            parfum.forEach((p, idx) => {
+                tbodyParfum.innerHTML += `
+                    <tr>
+                        <td><strong>${p.nama}</strong></td>
+                        <td>${p.biaya > 0 ? '+Rp ' + p.biaya.toLocaleString() : 'Gratis'}</td>
+                        <td><button style="background:#ef4444; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="hapusMasterParfum(${idx})">Hapus</button></td>
+                    </tr>`;
+            });
+        }
+
+        function tambahMasterLayanan() {
+            const nama = document.getElementById('new-layanan-nama').value.trim();
+            const harga = parseInt(document.getElementById('new-layanan-harga').value);
+            const satuan = document.getElementById('new-layanan-satuan').value;
+
+            if (!nama || isNaN(harga)) {
+                alert('Harap isi nama dan harga layanan dengan benar!');
+                return;
+            }
+
+            const id = 'layanan-' + Date.now();
+            const data = getMasterLayanan();
+            data.push({ id, nama, harga, satuan });
+            localStorage.setItem('masterLayanan', JSON.stringify(data));
+
+            document.getElementById('new-layanan-nama').value = '';
+            document.getElementById('new-layanan-harga').value = '';
+            muatTabelMaster();
+            alert('Layanan berhasil ditambahkan!');
+        }
+
+        function hapusMasterLayanan(index) {
+            const data = getMasterLayanan();
+            if (data.length <= 1) {
+                alert('Minimal harus tersisa 1 layanan!');
+                return;
+            }
+            if (confirm(`Hapus layanan ${data[index].nama}?`)) {
+                data.splice(index, 1);
+                localStorage.setItem('masterLayanan', JSON.stringify(data));
+                muatTabelMaster();
+            }
+        }
+
+        function tambahMasterParfum() {
+            const nama = document.getElementById('new-parfum-nama').value.trim();
+            let biaya = parseInt(document.getElementById('new-parfum-biaya').value);
+            if (isNaN(biaya)) biaya = 0;
+
+            if (!nama) {
+                alert('Harap isi nama parfum!');
+                return;
+            }
+
+            const id = 'parfum-' + Date.now();
+            const data = getMasterParfum();
+            data.push({ id, nama, biaya });
+            localStorage.setItem('masterParfum', JSON.stringify(data));
+
+            document.getElementById('new-parfum-nama').value = '';
+            document.getElementById('new-parfum-biaya').value = '';
+            muatTabelMaster();
+            alert('Parfum berhasil ditambahkan!');
+        }
+
+        function hapusMasterParfum(index) {
+            const data = getMasterParfum();
+            if (data.length <= 1) {
+                alert('Minimal harus tersisa 1 parfum!');
+                return;
+            }
+            if (confirm(`Hapus parfum ${data[index].nama}?`)) {
+                data.splice(index, 1);
+                localStorage.setItem('masterParfum', JSON.stringify(data));
+                muatTabelMaster();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', muatTabelMaster);
+    </script>
+</body>
+</html>

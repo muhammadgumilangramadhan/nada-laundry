@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi - Nada Laundry</title>
+    <title>Absensi & Jadwal Shift - Nada Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app-container">
-        <!-- MENU SAMPING (SIDEBAR) -->
         <aside class="sidebar">
             <div class="brand">
                 <h2>Nada Laundry</h2>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item">Dashboard</a>
@@ -25,20 +23,17 @@
                 <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
                 <a href="absensi.html" class="menu-item active">Absensi</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item">Stok Barang</a>
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
-
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
-                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
-                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('laporan-owner.html')" class="menu-item">Laporan Owner</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('analisis-keuntungan.html')" class="menu-item">Analisis Keuntungan</a>
+                <a href="javascript:void(0)" onclick="cekAksesOwner('pengaturan-harga.html')" class="menu-item">Pengaturan</a>
             </div>
-
             <div class="user-profile">
                 <p><strong>Kasir: Siti</strong></p>
                 <p class="login-time">Masuk 08.00</p>
@@ -46,68 +41,117 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Absensi Karyawan</h1>
+                <h1>Jadwal Shift & Absensi Karyawan</h1>
             </header>
 
+            <!-- WAKTU SEKARANG -->
+            <section class="form-card" style="text-align: center; margin-bottom: 25px;">
+                <div style="font-size: 2.5rem; font-weight: bold; color: #1e3c72;" id="jam-sekarang">00:00:00</div>
+                <div style="color: #6b7280; margin-top: 5px; font-size: 1.1rem;" id="tgl-sekarang">-</div>
+            </section>
+
             <div class="order-layout">
-                <!-- KARTU ABSENSI HARI INI -->
-                <section class="form-card" style="text-align: center;">
-                    <h3>Status Kehadiran Hari Ini</h3>
-                    <div style="margin: 30px 0;">
-                        <div style="font-size: 3rem; font-weight: bold; color: #1e3c72;" id="jam-sekarang">00:00:00</div>
-                        <div style="color: #6b7280; margin-top: 5px;" id="tgl-sekarang">Rabu, 2 Desember 2026</div>
+                <!-- SHIFT 1 -->
+                <section class="form-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
+                        <h3 style="margin: 0; color: #1e3c72;">SHIFT 1 (08.00 - 15.00)</h3>
+                        <button onclick="editShift(1)" style="background:#3b82f6; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.85rem;">✏️ Edit Nama</button>
+                    </div>
+                    
+                    <!-- Karyawan 1: Admin & Kasir -->
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <span style="font-size: 0.8rem; background: #1e3c72; color: white; padding: 2px 6px; border-radius: 4px;">Admin & Kasir</span>
+                                <h4 style="margin: 5px 0 0 0; font-size: 1.2rem;" id="nama-s1-kasir">Siti</h4>
+                            </div>
+                            <div id="status-s1-kasir"><span class="badge badge-warning">Belum Absen</span></div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="absenMasuk('s1-kasir')" style="flex:1; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Masuk</button>
+                            <button onclick="absenPulang('s1-kasir')" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Pulang</button>
+                        </div>
                     </div>
 
-                    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
-                        <p style="color: #166534; font-weight: bold; margin:0;">✓ Sudah Absen Masuk: 08.00 WIB</p>
+                    <!-- Karyawan 2: Staf Setrika -->
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <span style="font-size: 0.8rem; background: #059669; color: white; padding: 2px 6px; border-radius: 4px;">Staf Setrika</span>
+                                <h4 style="margin: 5px 0 0 0; font-size: 1.2rem;" id="nama-s1-setrika">Bambang</h4>
+                            </div>
+                            <div id="status-s1-setrika"><span class="badge badge-warning">Belum Absen</span></div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="absenMasuk('s1-setrika')" style="flex:1; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Masuk</button>
+                            <button onclick="absenPulang('s1-setrika')" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Pulang</button>
+                        </div>
                     </div>
-
-                    <button type="button" class="btn-save" style="background-color: #dc2626;" onclick="catatPulang()">Catat Absen Pulang</button>
                 </section>
 
-                <!-- RIWAYAT ABSENSI -->
-                <section class="table-section">
-                    <h3>Riwayat Absensi Bulan Ini</h3>
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Masuk</th>
-                                    <th>Pulang</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-absensi">
-                                <tr>
-                                    <td>02 Des 2026</td>
-                                    <td>08.00</td>
-                                    <td id="txt-pulang-tabel">-</td>
-                                    <td><span class="badge badge-success">Hadir</span></td>
-                                </tr>
-                                <tr>
-                                    <td>01 Des 2026</td>
-                                    <td>07.58</td>
-                                    <td>17.02</td>
-                                    <td><span class="badge badge-success">Hadir</span></td>
-                                </tr>
-                                <tr>
-                                    <td>30 Nov 2026</td>
-                                    <td>08.05</td>
-                                    <td>17.00</td>
-                                    <td><span class="badge badge-warning">Terlambat</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <!-- SHIFT 2 -->
+                <section class="form-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
+                        <h3 style="margin: 0; color: #1e3c72;">SHIFT 2 (16.00 - 22.00)</h3>
+                        <button onclick="editShift(2)" style="background:#3b82f6; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.85rem;">✏️ Edit Nama</button>
+                    </div>
+                    
+                    <!-- Karyawan 3: Admin & Kasir -->
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <span style="font-size: 0.8rem; background: #1e3c72; color: white; padding: 2px 6px; border-radius: 4px;">Admin & Kasir</span>
+                                <h4 style="margin: 5px 0 0 0; font-size: 1.2rem;" id="nama-s2-kasir">Dewi</h4>
+                            </div>
+                            <div id="status-s2-kasir"><span class="badge badge-warning">Belum Absen</span></div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="absenMasuk('s2-kasir')" style="flex:1; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Masuk</button>
+                            <button onclick="absenPulang('s2-kasir')" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Pulang</button>
+                        </div>
+                    </div>
+
+                    <!-- Karyawan 4: Staf Setrika -->
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <span style="font-size: 0.8rem; background: #059669; color: white; padding: 2px 6px; border-radius: 4px;">Staf Setrika</span>
+                                <h4 style="margin: 5px 0 0 0; font-size: 1.2rem;" id="nama-s2-setrika">Rahmat</h4>
+                            </div>
+                            <div id="status-s2-setrika"><span class="badge badge-warning">Belum Absen</span></div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="absenMasuk('s2-setrika')" style="flex:1; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Masuk</button>
+                            <button onclick="absenPulang('s2-setrika')" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; cursor:pointer; font-weight:bold;">Absen Pulang</button>
+                        </div>
                     </div>
                 </section>
             </div>
+
+            <!-- TABEL RIWAYAT ABSENSI HARI INI -->
+            <section class="table-section" style="margin-top: 30px;">
+                <h3>Log Kehadiran Hari Ini</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Karyawan</th>
+                                <th>Posisi & Shift</th>
+                                <th>Jam Masuk</th>
+                                <th>Jam Pulang</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-log-absensi"></tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 
+    <script src="script.js"></script>
     <script>
         // Jam berjalan
         function updateJam() {
@@ -117,20 +161,137 @@
         setInterval(updateJam, 1000);
         updateJam();
 
-        // Format tanggal
         const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
         document.getElementById('tgl-sekarang').innerText = new Date().toLocaleDateString('id-ID', opsi);
 
-        // Catat pulang
-        function catatPulang() {
-            if (confirm('Catat jam pulang sekarang?')) {
-                const now = new Date();
-                const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                
-                document.getElementById('txt-pulang-tabel').innerText = jam;
-                alert('Absen pulang berhasil dicatat pada jam ' + jam);
+        // Data Karyawan Default
+        const defaultKaryawan = {
+            's1-kasir': { nama: 'Siti', shift: 'Shift 1', posisi: 'Admin & Kasir', masuk: null, pulang: null },
+            's1-setrika': { nama: 'Bambang', shift: 'Shift 1', posisi: 'Staf Setrika', masuk: null, pulang: null },
+            's2-kasir': { nama: 'Dewi', shift: 'Shift 2', posisi: 'Admin & Kasir', masuk: null, pulang: null },
+            's2-setrika': { nama: 'Rahmat', shift: 'Shift 2', posisi: 'Staf Setrika', masuk: null, pulang: null }
+        };
+
+        function getKaryawanData() {
+            let data = JSON.parse(localStorage.getItem('dataKaryawanShift'));
+            if (!data) {
+                data = defaultKaryawan;
+                localStorage.setItem('dataKaryawanShift', JSON.stringify(data));
+            }
+            return data;
+        }
+
+        function muatTampilanAbsensi() {
+            const data = getKaryawanData();
+            const tbody = document.getElementById('tbody-log-absensi');
+            tbody.innerHTML = '';
+
+            Object.keys(data).forEach(key => {
+                const k = data[key];
+                // Update nama di kartu
+                document.getElementById(`nama-${key}`).innerText = k.nama;
+
+                // Update badge status
+                const elStatus = document.getElementById(`status-${key}`);
+                if (k.pulang) {
+                    elStatus.innerHTML = `<span class="badge badge-secondary">Selesai (${k.pulang})</span>`;
+                } else if (k.masuk) {
+                    elStatus.innerHTML = `<span class="badge badge-success">Hadir (${k.masuk})</span>`;
+                } else {
+                    elStatus.innerHTML = `<span class="badge badge-warning">Belum Absen</span>`;
+                }
+
+                // Masukkan ke tabel log
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="text-bold">${k.nama}</td>
+                        <td>${k.posisi} (${k.shift})</td>
+                        <td>${k.masuk ? k.masuk : '-'}</td>
+                        <td>${k.pulang ? k.pulang : '-'}</td>
+                        <td>${k.pulang ? 'Tuntas' : k.masuk ? 'Sedang Bekerja' : '-'}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function absenMasuk(key) {
+            let data = getKaryawanData();
+            if (data[key].masuk) {
+                alert(`${data[key].nama} sudah absen masuk pada jam ${data[key].masuk}`);
+                return;
+            }
+            const now = new Date();
+            data[key].masuk = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            localStorage.setItem('dataKaryawanShift', JSON.stringify(data));
+            
+            // Jika ini kasir shift 1, update nama kasir aktif
+            if (key === 's1-kasir' || key === 's2-kasir') {
+                localStorage.setItem('namaKasirAktif', data[key].nama);
+                const profilKasir = document.querySelector('.user-profile p strong');
+                if (profilKasir) profilKasir.innerText = 'Kasir: ' + data[key].nama;
+            }
+
+            muatTampilanAbsensi();
+            alert(`Absen masuk ${data[key].nama} berhasil dicatat!`);
+        }
+
+        function absenPulang(key) {
+            let data = getKaryawanData();
+            if (!data[key].masuk) {
+                alert(`${data[key].nama} belum melakukan absen masuk!`);
+                return;
+            }
+            if (data[key].pulang) {
+                alert(`${data[key].nama} sudah absen pulang.`);
+                return;
+            }
+            const now = new Date();
+            data[key].pulang = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            localStorage.setItem('dataKaryawanShift', JSON.stringify(data));
+            muatTampilanAbsensi();
+            alert(`Absen pulang ${data[key].nama} berhasil dicatat!`);
+        }
+
+        function editShift(noShift) {
+            let data = getKaryawanData();
+            const kKey = noShift === 1 ? 's1-kasir' : 's2-kasir';
+            const sKey = noShift === 1 ? 's1-setrika' : 's2-setrika';
+
+            const kasirBaru = prompt(`Edit Nama Admin & Kasir (Shift ${noShift}):`, data[kKey].nama);
+            if (kasirBaru !== null && kasirBaru.trim() !== '') {
+                data[kKey].nama = kasirBaru.trim();
+            }
+
+            const setrikaBaru = prompt(`Edit Nama Staf Setrika (Shift ${noShift}):`, data[sKey].nama);
+            if (setrikaBaru !== null && setrikaBaru.trim() !== '') {
+                data[sKey].nama = setrikaBaru.trim();
+            }
+
+            localStorage.setItem('dataKaryawanShift', JSON.stringify(data));
+            muatTampilanAbsensi();
+            alert(`Data karyawan Shift ${noShift} berhasil diperbarui!`);
+        }
+
+        // Reset absensi otomatis jika hari berganti (opsional, berdasarkan tanggal)
+        function cekResetHarian() {
+            const tglHariIni = new Date().toLocaleDateString();
+            const tglTersimpan = localStorage.getItem('tglAbsensiTerakhir');
+            if (tglTersimpan !== tglHariIni) {
+                // Reset jam masuk/pulang tapi pertahankan nama
+                let data = getKaryawanData();
+                Object.keys(data).forEach(k => {
+                    data[k].masuk = null;
+                    data[k].pulang = null;
+                });
+                localStorage.setItem('dataKaryawanShift', JSON.stringify(data));
+                localStorage.setItem('tglAbsensiTerakhir', tglHariIni);
             }
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cekResetHarian();
+            muatTampilanAbsensi();
+        });
     </script>
 </body>
 </html>

@@ -32,6 +32,7 @@
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
+            <!-- MENU OWNER (SUDAH DIPERBAIKI AGAR LANGSUNG BISA DIBUKA) -->
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
                 <a href="laporan-owner.html" class="menu-item active">Laporan Owner</a>
@@ -56,7 +57,7 @@
                 <!-- GRAFIK PEMASUKAN -->
                 <section class="form-card">
                     <h3>Tren Pemasukan 5 Hari Terakhir</h3>
-                    <div class="chart-placeholder" id="grafik-pemasukan">
+                    <div class="chart-placeholder" id="grafik-pemasukan" style="display: flex; align-items: flex-end; justify-content: space-around; height: 200px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
                         <!-- Dimuat JS -->
                     </div>
                     <p class="note-text">Data diambil otomatis dari akumulasi order harian.</p>
@@ -70,10 +71,10 @@
                     </div>
 
                     <h3>Kehadiran Karyawan (Bulan Ini)</h3>
-                    <div class="attendance-box">
-                        <p><strong>Siti (Kasir):</strong> <span class="text-green">98% Hadir</span> (Tepat waktu)</p>
-                        <p><strong>Bambang (Setrika):</strong> <span class="text-green">95% Hadir</span></p>
-                        <p><strong>Rahmat (Cuci):</strong> <span class="text-warning">88% Hadir</span> (2x Izin)</p>
+                    <div class="attendance-box" style="background: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <p style="margin-bottom: 8px;"><strong>Siti (Kasir):</strong> <span style="color: #059669; font-weight: bold;">98% Hadir</span> (Tepat waktu)</p>
+                        <p style="margin-bottom: 8px;"><strong>Bambang (Setrika):</strong> <span style="color: #059669; font-weight: bold;">95% Hadir</span></p>
+                        <p><strong>Rahmat (Cuci):</strong> <span style="color: #d97706; font-weight: bold;">88% Hadir</span> (2x Izin)</p>
                     </div>
                 </section>
             </div>
@@ -89,32 +90,31 @@
             const parfumCount = { 'Green Tea': 0, 'Molto': 0, 'Sakura': 0 };
 
             orders.forEach(item => {
-                totalUang += parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
+                // Bersihkan format mata uang ke angka
+                const angka = parseInt(String(item.total).replace(/[^0-9]/g, '')) || 0;
+                totalUang += angka;
                 
                 // Hitung parfum
-                if (item.parfum.includes('Molto')) parfumCount['Molto']++;
-                else if (item.parfum.includes('Sakura')) parfumCount['Sakura']++;
+                const p = String(item.parfum || '');
+                if (p.includes('Molto')) parfumCount['Molto']++;
+                else if (p.includes('Sakura')) parfumCount['Sakura']++;
                 else parfumCount['Green Tea']++;
             });
 
             // Render Grafik Batang Simulasi
             const grafik = document.getElementById('grafik-pemasukan');
-            const totalOrder = orders.length || 1;
-            
-            // Buat 5 batang hari
             const hari = ['Sen', 'Sel', 'Rab', 'Kam', 'Hari Ini'];
             grafik.innerHTML = '';
             
             hari.forEach((h, i) => {
-                // Tinggi batang acak proporsional
                 const tinggi = i === 4 ? Math.min(100, Math.max(30, (totalUang / 5000))) : Math.floor(Math.random() * 60) + 20;
-                const nilai = i === 4 ? 'Rp ' + totalUang.toLocaleString() : 'Rp ' + (tinggi * 15000).toLocaleString();
+                const nilai = i === 4 ? 'Rp ' + totalUang.toLocaleString('id-ID') : 'Rp ' + (tinggi * 15000).toLocaleString('id-ID');
                 
                 grafik.innerHTML += `
-                    <div class="bar-container">
-                        <div style="font-size:0.65rem; color:#64748b; margin-bottom:4px;">${nilai}</div>
-                        <div class="bar" style="height: ${tinggi}%;"></div>
-                        <span>${h}</span>
+                    <div class="bar-container" style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+                        <div style="font-size:0.65rem; color:#64748b; margin-bottom:4px; text-align:center;">${nilai}</div>
+                        <div class="bar" style="height: ${tinggi}%; width: 100%; background-color: #3b82f6; border-radius: 4px 4px 0 0;"></div>
+                        <span style="font-size: 0.8rem; color: #475569; margin-top: 6px;">${h}</span>
                     </div>
                 `;
             });
@@ -124,23 +124,36 @@
             const totalParfum = orders.length || 1;
             
             statParfum.innerHTML = `
-                <div class="parfum-item">
-                    <span>Green Tea (${Math.round(parfumCount['Green Tea']/totalParfum*100)}%)</span>
-                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Green Tea']/totalParfum*100}%; background:#10b981;"></div></div>
-                    <strong>${parfumCount['Green Tea']}</strong>
+                <div class="parfum-item" style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px;">
+                        <span>Green Tea</span>
+                        <strong>${parfumCount['Green Tea']} (${Math.round(parfumCount['Green Tea']/totalParfum*100)}%)</strong>
+                    </div>
+                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: ${parfumCount['Green Tea']/totalParfum*100}%; background:#10b981;"></div>
+                    </div>
+                </div>
+                <div class="parfum-item" style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px;">
+                        <span>Molto</span>
+                        <strong>${parfumCount['Molto']} (${Math.round(parfumCount['Molto']/totalParfum*100)}%)</strong>
+                    </div>
+                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: ${parfumCount['Molto']/totalParfum*100}%; background:#3b82f6;"></div>
+                    </div>
                 </div>
                 <div class="parfum-item">
-                    <span>Molto (${Math.round(parfumCount['Molto']/totalParfum*100)}%)</span>
-                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Molto']/totalParfum*100}%; background:#3b82f6;"></div></div>
-                    <strong>${parfumCount['Molto']}</strong>
-                </div>
-                <div class="parfum-item">
-                    <span>Sakura (${Math.round(parfumCount['Sakura']/totalParfum*100)}%)</span>
-                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Sakura']/totalParfum*100}%; background:#ec4899;"></div></div>
-                    <strong>${parfumCount['Sakura']}</strong>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px;">
+                        <span>Sakura</span>
+                        <strong>${parfumCount['Sakura']} (${Math.round(parfumCount['Sakura']/totalParfum*100)}%)</strong>
+                    </div>
+                    <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: ${parfumCount['Sakura']/totalParfum*100}%; background:#ec4899;"></div>
+                    </div>
                 </div>
             `;
         };
     </script>
+    <script src="script.js"></script>
 </body>
 </html>
