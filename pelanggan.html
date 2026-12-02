@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Pelanggan - Nada Laundry</title>
+    <title>Pelanggan - Nada Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,22 +21,22 @@
                 <a href="order-baru.html" class="menu-item">Order Baru</a>
                 <a href="daftar-order.html" class="menu-item">Daftar Order</a>
                 <a href="pelanggan.html" class="menu-item active">Pelanggan</a>
-                <a href="#" class="menu-item">Pengeluaran</a>
-                <a href="#" class="menu-item">Tutup Kas</a>
-                <a href="#" class="menu-item">Absensi</a>
+                <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
-                <a href="#" class="menu-item">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,46 +46,27 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA PELANGGAN -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Daftar Pelanggan</h1>
+                <h1>Data Pelanggan</h1>
             </header>
 
             <section class="table-section">
+                <h2>Daftar Member / Pelanggan Aktif</h2>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
-                                <th>Nama</th>
-                                <th>No. HP</th>
-                                <th>Total order</th>
-                                <th>Total berat</th>
-                                <th>Terakhir</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Total Order</th>
+                                <th>Total Belanja</th>
+                                <th>Terakhir Order</th>
+                                <th>Status</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td class="text-bold">Pak Andri</td>
-                                <td>0812-XXXX-0001</td>
-                                <td>12 kali</td>
-                                <td>96 kg</td>
-                                <td><span class="badge badge-success">Hari ini</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Bu Rina</td>
-                                <td>0813-XXXX-0002</td>
-                                <td>8 kali</td>
-                                <td>40 kg</td>
-                                <td><span class="badge badge-success">Hari ini</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Mas Dedi</td>
-                                <td>0857-XXXX-0003</td>
-                                <td>3 kali</td>
-                                <td>9 kg</td>
-                                <td><span class="badge badge-secondary">Kemarin</span></td>
-                            </tr>
+                        <tbody id="tbody-pelanggan">
+                            <!-- Dimuat otomatis oleh JS -->
                         </tbody>
                     </table>
                 </div>
@@ -93,5 +74,49 @@
         </main>
     </div>
 
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('tbody-pelanggan');
+            const daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            
+            // Kelompokkan data berdasarkan nama pelanggan
+            const pelangganMap = {};
+            
+            daftar.forEach(item => {
+                const nama = item.nama.trim();
+                const nominal = parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
+                
+                if (!pelangganMap[nama]) {
+                    pelangganMap[nama] = {
+                        count: 0,
+                        totalUang: 0,
+                        terakhir: item.masuk
+                    };
+                }
+                pelangganMap[nama].count += 1;
+                pelangganMap[nama].totalUang += nominal;
+            });
+
+            const namaPelanggan = Object.keys(pelangganMap);
+
+            if (namaPelanggan.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data pelanggan.</td></tr>`;
+            } else {
+                namaPelanggan.forEach(nama => {
+                    const data = pelangganMap[nama];
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="text-bold">${nama}</td>
+                            <td>${data.count} kali</td>
+                            <td class="text-green">Rp ${data.totalUang.toLocaleString()}</td>
+                            <td>${data.terakhir}</td>
+                            <td><span class="badge badge-success">Aktif</span></td>
+                        </tr>
+                    `;
+                });
+            }
+        });
+    </script>
 </body>
 </html>

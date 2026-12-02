@@ -10,13 +10,13 @@
 
     <div class="app-container">
         <!-- MENU SAMPING (SIDEBAR) -->
-        <div class="sidebar">
+        <aside class="sidebar">
             <div class="brand">
                 <h2>Nada Laundry</h2>
             </div>
-            
+
             <div class="menu-group">
-                <div class="menu-title">KASIR</div>
+                <p class="menu-title">KASIR</p>
                 <a href="dashboard.html" class="menu-item">Dashboard</a>
                 <a href="order-baru.html" class="menu-item">Order Baru</a>
                 <a href="daftar-order.html" class="menu-item">Daftar Order</a>
@@ -25,91 +25,110 @@
                 <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
                 <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
-            
+
             <div class="menu-group">
-                <div class="menu-title">GUDANG</div>
+                <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item">Stok Barang</a>
                 <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
-            
+
             <div class="menu-group">
-                <div class="menu-title">OWNER</div>
+                <p class="menu-title">OWNER</p>
                 <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
                 <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
                 <a href="pengaturan-harga.html" class="menu-item active">Pengaturan Harga</a>
             </div>
-            
+
             <div class="user-profile">
-                <div>Kasir: Siti</div>
-                <div class="login-time">Masuk 08.00</div>
+                <p><strong>Kasir: Siti</strong></p>
+                <p class="login-time">Masuk 08.00</p>
                 <a href="index.html" class="btn-logout">Keluar (Logout)</a>
             </div>
-        </div>
+        </aside>
 
         <!-- KONTEN UTAMA -->
-        <div class="main-content">
-            <div class="content-header">
-                <h1>Pengaturan Harga</h1>
-            </div>
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Pengaturan Harga Master</h1>
+            </header>
 
             <div class="order-layout">
-                <!-- FORM HARGA LAYANAN -->
-                <div class="form-card">
+                <!-- FORM HARGA -->
+                <section class="form-card">
                     <h3 style="color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 15px;">Harga Layanan (per kg)</h3>
                     
                     <div class="input-group">
                         <label>Cuci + Setrika (Rp)</label>
-                        <input type="text" value="7000">
+                        <input type="number" id="set-cuci-setrika" value="7000">
                     </div>
-                    
                     <div class="input-group">
                         <label>Cuci Reguler (Rp)</label>
-                        <input type="text" value="5000">
+                        <input type="number" id="set-cuci-reguler" value="5000">
                     </div>
-                    
                     <div class="input-group">
                         <label>Express / Kilat (Rp)</label>
-                        <input type="text" value="10000">
+                        <input type="number" id="set-express" value="10000">
                     </div>
 
-                    <h3 style="color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin: 30px 0 15px 0;">Biaya Tambahan Parfum</h3>
+                    <h3 style="color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin: 30px 0 15px 0;">Biaya Tambahan Parfum (per kg)</h3>
                     
                     <div class="input-group">
                         <label>Parfum Green Tea (Rp)</label>
-                        <input type="text" value="0">
+                        <input type="number" id="set-parfum-greentea" value="0">
                     </div>
-                    
                     <div class="input-group">
                         <label>Parfum Molto (Rp)</label>
-                        <input type="text" value="1000">
+                        <input type="number" id="set-parfum-molto" value="1000">
                     </div>
-
                     <div class="input-group">
                         <label>Parfum Sakura (Rp)</label>
-                        <input type="text" value="1000">
+                        <input type="number" id="set-parfum-sakura" value="1000">
                     </div>
 
-                    <button class="btn-save">Simpan Perubahan</button>
-                </div>
+                    <button class="btn-save" onclick="simpanMasterHarga()">Simpan Perubahan Harga</button>
+                </section>
 
-                <!-- RIWAYAT PERUBAHAN -->
-                <div class="summary-card">
-                    <h3>Riwayat Perubahan</h3>
-                    <div class="summary-details">
-                        <div class="summary-row">
-                            <span>01 Nov 2026</span>
-                            <span>Cuci + Setrika: Rp 6.500 → Rp 7.000</span>
-                        </div>
-                        <div class="summary-row">
-                            <span>15 Okt 2026</span>
-                            <span>Express: Rp 9.000 → Rp 10.000</span>
-                        </div>
+                <!-- INFO -->
+                <section class="summary-card">
+                    <h3>Status Sinkronisasi</h3>
+                    <div style="text-align: center; padding: 20px 0;">
+                        <span style="font-size: 3rem;">⚙️</span>
+                        <p style="color: #4b5563; margin-top: 15px; line-height: 1.5;">
+                            Setiap perubahan harga yang Anda simpan di sini akan <strong>langsung berlaku secara otomatis</strong> di halaman <em>Order Baru</em> milik kasir.
+                        </p>
                     </div>
-                    <p class="note-text">Perubahan harga langsung berlaku untuk order baru berikutnya.</p>
-                </div>
+                </section>
             </div>
-        </div>
+        </main>
     </div>
 
+    <script>
+        // Muat harga tersimpan saat halaman dibuka
+        window.onload = function() {
+            const harga = JSON.parse(localStorage.getItem('masterHarga'));
+            if (harga) {
+                document.getElementById('set-cuci-setrika').value = harga.cuciSetrika;
+                document.getElementById('set-cuci-reguler').value = harga.cuciReguler;
+                document.getElementById('set-express').value = harga.express;
+                document.getElementById('set-parfum-greentea').value = harga.pGreentea;
+                document.getElementById('set-parfum-molto').value = harga.pMolto;
+                document.getElementById('set-parfum-sakura').value = harga.pSakura;
+            }
+        };
+
+        function simpanMasterHarga() {
+            const master = {
+                cuciSetrika: parseInt(document.getElementById('set-cuci-setrika').value) || 0,
+                cuciReguler: parseInt(document.getElementById('set-cuci-reguler').value) || 0,
+                express: parseInt(document.getElementById('set-express').value) || 0,
+                pGreentea: parseInt(document.getElementById('set-parfum-greentea').value) || 0,
+                pMolto: parseInt(document.getElementById('set-parfum-molto').value) || 0,
+                pSakura: parseInt(document.getElementById('set-parfum-sakura').value) || 0
+            };
+
+            localStorage.setItem('masterHarga', JSON.stringify(master));
+            alert('Perubahan harga berhasil disimpan! Harga baru siap digunakan kasir.');
+        }
+    </script>
 </body>
 </html>

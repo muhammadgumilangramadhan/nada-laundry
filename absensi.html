@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Karyawan - Nada Laundry</title>
+    <title>Absensi - Nada Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,15 +28,15 @@
 
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
-                <a href="#" class="menu-item">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,52 +46,91 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA ABSENSI -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
                 <h1>Absensi Karyawan</h1>
             </header>
 
-            <section class="table-section">
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama</th>
-                                <th>Login (masuk)</th>
-                                <th>Logout (keluar)</th>
-                                <th>Durasi</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="text-bold">Siti</td>
-                                <td>08.00</td>
-                                <td>–</td>
-                                <td>Berjalan</td>
-                                <td><span class="badge badge-success">Aktif</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Budi</td>
-                                <td>08.15</td>
-                                <td>16.00</td>
-                                <td>7 j 45 m</td>
-                                <td><span class="badge badge-secondary">Pulang</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Rani</td>
-                                <td>–</td>
-                                <td>–</td>
-                                <td>–</td>
-                                <td><span class="badge badge-danger">Belum hadir</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            <div class="order-layout">
+                <!-- KARTU ABSENSI HARI INI -->
+                <section class="form-card" style="text-align: center;">
+                    <h3>Status Kehadiran Hari Ini</h3>
+                    <div style="margin: 30px 0;">
+                        <div style="font-size: 3rem; font-weight: bold; color: #1e3c72;" id="jam-sekarang">00:00:00</div>
+                        <div style="color: #6b7280; margin-top: 5px;" id="tgl-sekarang">Rabu, 2 Desember 2026</div>
+                    </div>
+
+                    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                        <p style="color: #166534; font-weight: bold; margin:0;">✓ Sudah Absen Masuk: 08.00 WIB</p>
+                    </div>
+
+                    <button type="button" class="btn-save" style="background-color: #dc2626;" onclick="catatPulang()">Catat Absen Pulang</button>
+                </section>
+
+                <!-- RIWAYAT ABSENSI -->
+                <section class="table-section">
+                    <h3>Riwayat Absensi Bulan Ini</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Masuk</th>
+                                    <th>Pulang</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-absensi">
+                                <tr>
+                                    <td>02 Des 2026</td>
+                                    <td>08.00</td>
+                                    <td id="txt-pulang-tabel">-</td>
+                                    <td><span class="badge badge-success">Hadir</span></td>
+                                </tr>
+                                <tr>
+                                    <td>01 Des 2026</td>
+                                    <td>07.58</td>
+                                    <td>17.02</td>
+                                    <td><span class="badge badge-success">Hadir</span></td>
+                                </tr>
+                                <tr>
+                                    <td>30 Nov 2026</td>
+                                    <td>08.05</td>
+                                    <td>17.00</td>
+                                    <td><span class="badge badge-warning">Terlambat</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
         </main>
     </div>
 
+    <script>
+        // Jam berjalan
+        function updateJam() {
+            const now = new Date();
+            document.getElementById('jam-sekarang').innerText = now.toLocaleTimeString('id-ID');
+        }
+        setInterval(updateJam, 1000);
+        updateJam();
+
+        // Format tanggal
+        const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        document.getElementById('tgl-sekarang').innerText = new Date().toLocaleDateString('id-ID', opsi);
+
+        // Catat pulang
+        function catatPulang() {
+            if (confirm('Catat jam pulang sekarang?')) {
+                const now = new Date();
+                const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                
+                document.getElementById('txt-pulang-tabel').innerText = jam;
+                alert('Absen pulang berhasil dicatat pada jam ' + jam);
+            }
+        }
+    </script>
 </body>
 </html>

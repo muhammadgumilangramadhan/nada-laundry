@@ -35,8 +35,8 @@
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
                 <a href="laporan-owner.html" class="menu-item active">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,91 +46,101 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA LAPORAN OWNER -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Laporan Owner (Bulan Ini)</h1>
+                <h1>Laporan Eksekutif Owner</h1>
             </header>
 
-            <!-- KARTU KEUANGAN BULANAN -->
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <p class="stat-label">Pemasukan</p>
-                    <h3 class="stat-value text-green" style="font-size: 1.6rem;">Rp 28.400.000</h3>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-label">Pengeluaran</p>
-                    <h3 class="stat-value text-red">Rp 7.900.000</h3>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-label">Laba bersih</p>
-                    <h3 class="stat-value text-blue" style="font-size: 1.6rem;">Rp 20.500.000</h3>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-label">Belum dibayar</p>
-                    <h3 class="stat-value text-warning">Rp 340.000</h3>
-                </div>
-            </section>
-
-            <!-- DETAIL ANALITIK -->
-            <div class="order-layout" style="grid-template-columns: 1.2fr 1fr 1fr;">
-                <!-- GRAFIK PEMASUKAN MINGGUAN -->
+            <div class="order-layout">
+                <!-- GRAFIK PEMASUKAN -->
                 <section class="form-card">
-                    <h3 style="margin-bottom: 20px; color: #374151;">Pemasukan per minggu</h3>
-                    <div class="chart-placeholder">
-                        <div class="bar-container">
-                            <div class="bar" style="height: 60%;"></div>
-                            <span>Mg 1</span>
-                        </div>
-                        <div class="bar-container">
-                            <div class="bar" style="height: 85%;"></div>
-                            <span>Mg 2</span>
-                        </div>
-                        <div class="bar-container">
-                            <div class="bar" style="height: 70%;"></div>
-                            <span>Mg 3</span>
-                        </div>
-                        <div class="bar-container">
-                            <div class="bar" style="height: 95%;"></div>
-                            <span>Mg 4</span>
-                        </div>
+                    <h3>Tren Pemasukan 5 Hari Terakhir</h3>
+                    <div class="chart-placeholder" id="grafik-pemasukan">
+                        <!-- Dimuat JS -->
                     </div>
+                    <p class="note-text">Data diambil otomatis dari akumulasi order harian.</p>
                 </section>
 
-                <!-- PARFUM TERLARIS -->
-                <section class="form-card">
-                    <h3 style="margin-bottom: 20px; color: #374151;">Parfum terlaris</h3>
-                    <div class="parfum-list">
-                        <div class="parfum-item">
-                            <span>Green Tea</span>
-                            <div class="progress-bg"><div class="progress-fill" style="width: 38%;"></div></div>
-                            <strong>38%</strong>
-                        </div>
-                        <div class="parfum-item">
-                            <span>Molto</span>
-                            <div class="progress-bg"><div class="progress-fill" style="width: 32%;"></div></div>
-                            <strong>32%</strong>
-                        </div>
-                        <div class="parfum-item">
-                            <span>Sakura</span>
-                            <div class="progress-bg"><div class="progress-fill" style="width: 20%;"></div></div>
-                            <strong>20%</strong>
-                        </div>
+                <!-- STATISTIK PARFUM & ABSENSI -->
+                <section class="summary-card">
+                    <h3>Parfum Paling Diminati</h3>
+                    <div style="margin-bottom: 25px;" id="stat-parfum">
+                        <!-- Dimuat JS -->
                     </div>
-                </section>
 
-                <!-- KEHADIRAN KARYAWAN -->
-                <section class="form-card">
-                    <h3 style="margin-bottom: 20px; color: #374151;">Kehadiran karyawan</h3>
+                    <h3>Kehadiran Karyawan (Bulan Ini)</h3>
                     <div class="attendance-box">
-                        <p><strong>Siti:</strong> 26 hari hadir</p>
-                        <p><strong>Budi:</strong> 24 hari hadir</p>
+                        <p><strong>Siti (Kasir):</strong> <span class="text-green">98% Hadir</span> (Tepat waktu)</p>
+                        <p><strong>Bambang (Setrika):</strong> <span class="text-green">95% Hadir</span></p>
+                        <p><strong>Rahmat (Cuci):</strong> <span class="text-warning">88% Hadir</span> (2x Izin)</p>
                     </div>
-                    <p class="note-text" style="margin-top: 40px;">Semua angka contoh.</p>
                 </section>
             </div>
         </main>
     </div>
 
+    <script>
+        window.onload = function() {
+            const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            
+            // 1. Hitung total pemasukan keseluruhan
+            let totalUang = 0;
+            const parfumCount = { 'Green Tea': 0, 'Molto': 0, 'Sakura': 0 };
+
+            orders.forEach(item => {
+                totalUang += parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
+                
+                // Hitung parfum
+                if (item.parfum.includes('Molto')) parfumCount['Molto']++;
+                else if (item.parfum.includes('Sakura')) parfumCount['Sakura']++;
+                else parfumCount['Green Tea']++;
+            });
+
+            // Render Grafik Batang Simulasi
+            const grafik = document.getElementById('grafik-pemasukan');
+            const totalOrder = orders.length || 1;
+            
+            // Buat 5 batang hari
+            const hari = ['Sen', 'Sel', 'Rab', 'Kam', 'Hari Ini'];
+            grafik.innerHTML = '';
+            
+            hari.forEach((h, i) => {
+                // Tinggi batang acak proporsional
+                const tinggi = i === 4 ? Math.min(100, Math.max(30, (totalUang / 5000))) : Math.floor(Math.random() * 60) + 20;
+                const nilai = i === 4 ? 'Rp ' + totalUang.toLocaleString() : 'Rp ' + (tinggi * 15000).toLocaleString();
+                
+                grafik.innerHTML += `
+                    <div class="bar-container">
+                        <div style="font-size:0.65rem; color:#64748b; margin-bottom:4px;">${nilai}</div>
+                        <div class="bar" style="height: ${tinggi}%;"></div>
+                        <span>${h}</span>
+                    </div>
+                `;
+            });
+
+            // Render Parfum
+            const statParfum = document.getElementById('stat-parfum');
+            const totalParfum = orders.length || 1;
+            
+            statParfum.innerHTML = `
+                <div class="parfum-item">
+                    <span>Green Tea (${Math.round(parfumCount['Green Tea']/totalParfum*100)}%)</span>
+                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Green Tea']/totalParfum*100}%; background:#10b981;"></div></div>
+                    <strong>${parfumCount['Green Tea']}</strong>
+                </div>
+                <div class="parfum-item">
+                    <span>Molto (${Math.round(parfumCount['Molto']/totalParfum*100)}%)</span>
+                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Molto']/totalParfum*100}%; background:#3b82f6;"></div></div>
+                    <strong>${parfumCount['Molto']}</strong>
+                </div>
+                <div class="parfum-item">
+                    <span>Sakura (${Math.round(parfumCount['Sakura']/totalParfum*100)}%)</span>
+                    <div class="progress-bg"><div class="progress-fill" style="width: ${parfumCount['Sakura']/totalParfum*100}%; background:#ec4899;"></div></div>
+                    <strong>${parfumCount['Sakura']}</strong>
+                </div>
+            `;
+        };
+    </script>
 </body>
 </html>

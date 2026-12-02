@@ -29,14 +29,14 @@
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
                 <a href="stok-barang.html" class="menu-item active">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,73 +46,126 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA STOK BARANG -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Stok Barang</h1>
+                <h1>Stok Barang Harian</h1>
             </header>
 
             <div class="order-layout">
                 <!-- TABEL STOK -->
-                <section class="table-section" style="grid-column: span 1.3;">
+                <section class="table-section">
+                    <h3>Ketersediaan Perlengkapan Kasir</h3>
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Barang</th>
-                                    <th>Sisa</th>
-                                    <th>Batas minimum</th>
+                                    <th>Nama Barang</th>
+                                    <th>Stok Tersisa</th>
                                     <th>Status</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-bold">Deterjen cair</td>
-                                    <td class="text-red text-bold">0 L</td>
-                                    <td>5 L</td>
-                                    <td><span class="badge badge-danger">Habis</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Pewangi</td>
-                                    <td class="text-warning text-bold">2 L</td>
-                                    <td>4 L</td>
-                                    <td><span class="badge badge-warning">Menipis</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Plastik kemasan</td>
-                                    <td>150 pcs</td>
-                                    <td>100 pcs</td>
-                                    <td><span class="badge badge-success">Aman</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Pelembut</td>
-                                    <td>8 L</td>
-                                    <td>4 L</td>
-                                    <td><span class="badge badge-success">Aman</span></td>
-                                </tr>
+                            <tbody id="tbody-stok">
+                                <!-- Dimuat JS -->
                             </tbody>
                         </table>
                     </div>
                 </section>
 
-                <!-- PANEL HARUS DIBELI -->
-                <section class="form-card" style="background: #fffbeb; border-color: #fde68a;">
-                    <h3 style="color: #92400e; margin-bottom: 15px; border-bottom: 1px solid #fcd34d; padding-bottom: 10px;">
-                        Harus dibeli
-                    </h3>
-                    
-                    <ul class="shopping-list">
-                        <li><strong>Deterjen cair:</strong> 10 L</li>
-                        <li><strong>Pewangi:</strong> 5 L</li>
+                <!-- DAFTAR BELANJA OTOMATIS -->
+                <section class="summary-card">
+                    <h3>Daftar Belanja (Stok Menipis)</h3>
+                    <ul class="shopping-list" id="list-belanja">
+                        <!-- Dimuat JS -->
                     </ul>
-
-                    <button type="button" class="btn-save" style="background-color: #d97706; margin-top: 20px;">
-                        Catat pembelian
-                    </button>
+                    <p class="note-text">Barang dengan stok di bawah 5 unit otomatis masuk daftar belanja.</p>
                 </section>
             </div>
         </main>
     </div>
 
+    <script>
+        // Data stok awal jika belum ada di localStorage
+        const stokAwal = [
+            { id: 1, nama: 'Deterjen Cair (Jerigen 5L)', stok: 8, satuan: 'Jerigen' },
+            { id: 2, nama: 'Parfum Green Tea (Botol)', stok: 3, satuan: 'Botol' },
+            { id: 3, nama: 'Parfum Molto (Botol)', stok: 12, satuan: 'Botol' },
+            { id: 4, nama: 'Plastik Packing Besar (Pack)', stok: 2, satuan: 'Pack' },
+            { id: 5, nama: 'Isolasi / Lakban', stok: 6, satuan: 'Pcs' }
+        ];
+
+        function muatStok() {
+            let data = JSON.parse(localStorage.getItem('dataStok'));
+            if (!data) {
+                data = stokAwal;
+                localStorage.setItem('dataStok', JSON.stringify(data));
+            }
+
+            const tbody = document.getElementById('tbody-stok');
+            const listBelanja = document.getElementById('list-belanja');
+            
+            tbody.innerHTML = '';
+            listBelanja.innerHTML = '';
+
+            let adaMenipis = false;
+
+            data.forEach((item, index) => {
+                let statusBadge = '<span class="badge badge-success">Aman</span>';
+                if (item.stok < 5) {
+                    statusBadge = '<span class="badge badge-warning">Menipis</span>';
+                    
+                    // Masukkan ke daftar belanja
+                    listBelanja.innerHTML += `
+                        <li>
+                            <span><strong>${item.nama}</strong></span>
+                            <span>Sisa: ${item.stok} ${item.satuan}</span>
+                        </li>
+                    `;
+                    adaMenipis = true;
+                }
+                if (item.stok === 0) {
+                    statusBadge = '<span class="badge badge-danger">Habis</span>';
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="text-bold">${item.nama}</td>
+                        <td><strong>${item.stok}</strong> ${item.satuan}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button class="tab-btn" style="padding:5px 10px; background:#ef4444; color:white;" onclick="kurangiStok(${index})">Pakai 1</button>
+                            <button class="tab-btn" style="padding:5px 10px; background:#10b981; color:white;" onclick="tambahStok(${index})">+ Restok</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (!adaMenipis) {
+                listBelanja.innerHTML = `<li style="background:#ecfdf5; border-color:#34d399; color:#065f46;">Semua stok barang dalam kondisi aman!</li>`;
+            }
+        }
+
+        function kurangiStok(index) {
+            let data = JSON.parse(localStorage.getItem('dataStok'));
+            if (data[index].stok > 0) {
+                data[index].stok -= 1;
+                localStorage.setItem('dataStok', JSON.stringify(data));
+                muatStok();
+            }
+        }
+
+        function tambahStok(index) {
+            let data = JSON.parse(localStorage.getItem('dataStok'));
+            const jml = prompt(`Tambah berapa ${data[index].satuan} untuk ${data[index].nama}?`, "5");
+            if (jml && !isNaN(jml)) {
+                data[index].stok += parseInt(jml);
+                localStorage.setItem('dataStok', JSON.stringify(data));
+                muatStok();
+            }
+        }
+
+        window.onload = muatStok;
+    </script>
 </body>
 </html>

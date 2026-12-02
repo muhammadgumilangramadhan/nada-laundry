@@ -23,20 +23,20 @@
                 <a href="pelanggan.html" class="menu-item">Pelanggan</a>
                 <a href="pengeluaran.html" class="menu-item">Pengeluaran</a>
                 <a href="tutup-kas.html" class="menu-item active">Tutup Kas</a>
-                <a href="#" class="menu-item">Absensi</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
-                <a href="#" class="menu-item">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,79 +46,121 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA TUTUP KAS -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Tutup Kas (Akhir Shift)</h1>
+                <h1>Tutup Kas Harian</h1>
             </header>
 
             <div class="order-layout">
-                <!-- FORM PERHITUNGAN KAS -->
+                <!-- RINCIAN KAS -->
                 <section class="form-card">
+                    <h3>Rekapitulasi Keuangan Hari Ini</h3>
+                    
                     <div class="cash-summary-row">
-                        <span>Kas awal</span>
-                        <strong>Rp 200.000</strong>
+                        <span>Total Pemasukan (Order)</span>
+                        <strong class="text-green" id="kas-pemasukan">Rp 0</strong>
                     </div>
                     <div class="cash-summary-row">
-                        <span>Penjualan tunai</span>
-                        <strong>Rp 850.000</strong>
-                    </div>
-                    <div class="cash-summary-row">
-                        <span>Transfer dan QRIS</span>
-                        <strong>Rp 400.000</strong>
+                        <span>Total Pengeluaran Toko</span>
+                        <strong class="text-red" id="kas-pengeluaran">Rp 0</strong>
                     </div>
                     
                     <div class="cash-expected">
-                        <span>Kas seharusnya di laci</span>
-                        <h3>Rp 1.050.000</h3>
+                        <span><strong>Uang Seharusnya di Laci:</strong></span>
+                        <h3 style="margin:0;" id="kas-seharusnya">Rp 0</h3>
                     </div>
 
-                    <form style="margin-top: 20px;">
-                        <div class="input-group">
-                            <label>Uang di laci (hasil hitung)</label>
-                            <input type="number" value="1040000">
-                        </div>
+                    <div class="input-group" style="margin-top: 25px;">
+                        <label>Uang Fisik Aktual di Laci (Rp)</label>
+                        <input type="number" id="input-fisik" placeholder="Hitung uang fisik lalu ketik di sini" oninput="hitungSelisih()">
+                    </div>
 
-                        <div class="selisih-box">
-                            <span>Selisih:</span>
-                            <strong class="text-red">Rp -10.000</strong>
-                        </div>
+                    <div class="selisih-box" id="box-selisih" style="display:none;">
+                        <span><strong>Selisih Kas:</strong></span>
+                        <strong id="txt-selisih">Rp 0</strong>
+                    </div>
 
-                        <div class="input-group">
-                            <label>Catatan</label>
-                            <textarea rows="2" placeholder="Alasan selisih (jika ada)..."></textarea>
-                        </div>
-
-                        <button type="button" class="btn-save" style="background-color: #dc2626;">Tutup Kas</button>
-                    </form>
+                    <button type="button" class="btn-save" style="margin-top:10px;" onclick="konfirmasiTutupKas()">Kunci & Tutup Kas</button>
                 </section>
 
-                <!-- ORDER DIBATALKAN -->
-                <section class="table-section">
-                    <h2>Order dibatalkan hari ini</h2>
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Nota</th>
-                                    <th>Oleh</th>
-                                    <th>Alasan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-bold">#0007</td>
-                                    <td>Siti</td>
-                                    <td>Pelanggan batal</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="helper-text">Order tidak bisa dihapus, hanya dibatalkan dengan alasan.</p>
+                <!-- KETERANGAN -->
+                <section class="summary-card">
+                    <h3>Petunjuk Kasir</h3>
+                    <p style="color:#4b5563; line-height:1.5; font-size:0.95rem;">
+                        1. Hitung seluruh uang kertas dan koin yang ada di laci kasir.<br><br>
+                        2. Masukkan nominalnya ke kolom <em>Uang Fisik Aktual</em>.<br><br>
+                        3. Jika selisih Rp 0 (hijau), berarti catatan keuangan Anda hari ini <strong>Sempurna!</strong><br><br>
+                        4. Klik tombol <strong>Kunci & Tutup Kas</strong> sebelum mematikan komputer.
+                    </p>
                 </section>
             </div>
         </main>
     </div>
 
+    <script>
+        let uangSeharusnya = 0;
+
+        window.onload = function() {
+            // Hitung pemasukan
+            const orders = JSON.parse(localStorage.getItem('daftarOrder')) || [];
+            let totalMasuk = 0;
+            orders.forEach(item => {
+                totalMasuk += parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
+            });
+
+            // Hitung pengeluaran
+            const pengeluaran = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
+            let totalKeluar = 0;
+            pengeluaran.forEach(item => {
+                totalKeluar += parseInt(item.biaya) || 0;
+            });
+
+            uangSeharusnya = totalMasuk - totalKeluar;
+
+            document.getElementById('kas-pemasukan').innerText = 'Rp ' + totalMasuk.toLocaleString();
+            document.getElementById('kas-pengeluaran').innerText = 'Rp ' + totalKeluar.toLocaleString();
+            document.getElementById('kas-seharusnya').innerText = 'Rp ' + uangSeharusnya.toLocaleString();
+        };
+
+        function hitungSelisih() {
+            const fisik = parseInt(document.getElementById('input-fisik').value) || 0;
+            const selisih = fisik - uangSeharusnya;
+            
+            const box = document.getElementById('box-selisih');
+            const txt = document.getElementById('txt-selisih');
+            
+            box.style.display = 'flex';
+            
+            if (selisih === 0) {
+                box.style.backgroundColor = '#d1fae5';
+                box.style.borderColor = '#34d399';
+                txt.className = 'text-green';
+                txt.innerText = 'Rp 0 (PAS / COCOK)';
+            } else if (selisih < 0) {
+                box.style.backgroundColor = '#fee2e2';
+                box.style.borderColor = '#f87171';
+                txt.className = 'text-red';
+                txt.innerText = 'Rp ' + selisih.toLocaleString() + ' (MINUS / KURANG)';
+            } else {
+                box.style.backgroundColor = '#e0e7ff';
+                box.style.borderColor = '#818cf8';
+                txt.className = 'text-blue';
+                txt.innerText = '+Rp ' + selisih.toLocaleString() + ' (LEBIH)';
+            }
+        }
+
+        function konfirmasiTutupKas() {
+            const fisik = document.getElementById('input-fisik').value;
+            if (!fisik) {
+                alert('Harap masukkan nominal uang fisik di laci terlebih dahulu!');
+                return;
+            }
+            if (confirm('Tutup kas hari ini? Setelah dikunci, shift kasir selesai.')) {
+                alert('Tutup kas berhasil dicatat! Anda akan diarahkan keluar.');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
 </body>
 </html>

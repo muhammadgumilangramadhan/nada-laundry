@@ -34,9 +34,9 @@
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,94 +46,87 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA STOK GUDANG -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Stok Gudang</h1>
+                <h1>Inventaris & Aset Gudang</h1>
             </header>
 
-            <div class="order-layout">
-                <!-- TABEL PERBANDINGAN STOK -->
-                <section class="table-section" style="grid-column: span 1.3;">
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Barang</th>
-                                    <th>Gudang</th>
-                                    <th>Outlet</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-bold">Deterjen cair</td>
-                                    <td class="text-bold">40 L</td>
-                                    <td class="text-red text-bold">0 L</td>
-                                    <td><span class="badge badge-danger">Outlet habis</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Parfum Green Tea</td>
-                                    <td>12 L</td>
-                                    <td class="text-warning text-bold">2 L</td>
-                                    <td><span class="badge badge-warning">Menipis</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Parfum Molto</td>
-                                    <td>10 L</td>
-                                    <td>3 L</td>
-                                    <td><span class="badge badge-success">Aman</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Parfum Sakura</td>
-                                    <td class="text-red text-bold">0 L</td>
-                                    <td>1 L</td>
-                                    <td><span class="badge badge-danger">Gudang habis</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Plastik kemasan</td>
-                                    <td>800 pcs</td>
-                                    <td>150 pcs</td>
-                                    <td><span class="badge badge-success">Aman</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    
-                    <div style="margin-top: 20px; padding: 12px; background: #fee2e2; border-radius: 6px; color: #dc2626; font-weight: bold;">
-                        Perlu dibeli: Parfum Sakura
-                    </div>
-                </section>
-
-                <!-- FORM PINDAH GUDANG KE OUTLET -->
-                <section class="form-card">
-                    <h3 style="margin-bottom: 15px; color: #1f2937; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px;">
-                        Pindah gudang ke outlet
-                    </h3>
-
-                    <form>
-                        <div class="input-group">
-                            <label>Barang</label>
-                            <select>
-                                <option>Deterjen cair</option>
-                                <option>Parfum Green Tea</option>
-                                <option>Parfum Molto</option>
-                            </select>
-                        </div>
-
-                        <div class="input-group">
-                            <label>Jumlah</label>
-                            <input type="text" placeholder="Contoh: 10 L">
-                        </div>
-
-                        <button type="button" class="btn-save" style="background-color: #2563eb;">
-                            Pindahkan
-                        </button>
-                    </form>
-                </section>
-            </div>
+            <section class="table-section">
+                <h3>Daftar Mesin & Peralatan Utama</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode Aset</th>
+                                <th>Nama Peralatan</th>
+                                <th>Jumlah</th>
+                                <th>Kondisi</th>
+                                <th>Ubah Kondisi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-gudang">
+                            <!-- Dimuat JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="helper-text">Klik tombol kondisi untuk mengubah status mesin (Normal ➔ Servis ➔ Rusak).</p>
+            </section>
         </main>
     </div>
 
+    <script>
+        const asetAwal = [
+            { kode: 'MSN-01', nama: 'Mesin Cuci Front Loading LG 15kg', jumlah: '2 Unit', kondisi: 'Normal' },
+            { kode: 'MSN-02', nama: 'Mesin Pengering/Dryer Speed Queen', jumlah: '2 Unit', kondisi: 'Normal' },
+            { kode: 'STR-01', nama: 'Setrika Uap Boiler 10 Liter', jumlah: '1 Unit', kondisi: 'Servis' },
+            { kode: 'TMB-01', name: 'Timbangan Digital Gantung 50kg', jumlah: '1 Unit', kondisi: 'Normal' },
+            { kode: 'GN-01',  nama: 'Genset Cadangan Listrik 5000W', jumlah: '1 Unit', kondisi: 'Normal' }
+        ];
+
+        function muatGudang() {
+            let data = JSON.parse(localStorage.getItem('dataGudang'));
+            if (!data) {
+                data = asetAwal;
+                localStorage.setItem('dataGudang', JSON.stringify(data));
+            }
+
+            const tbody = document.getElementById('tbody-gudang');
+            tbody.innerHTML = '';
+
+            data.forEach((item, index) => {
+                let badge = 'badge-success';
+                if (item.kondisi === 'Servis') badge = 'badge-warning';
+                if (item.kondisi === 'Rusak') badge = 'badge-danger';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="text-bold">${item.kode}</td>
+                        <td>${item.nama || item.name}</td>
+                        <td>${item.jumlah}</td>
+                        <td><span class="badge ${badge}">${item.kondisi}</span></td>
+                        <td>
+                            <button class="tab-btn" style="padding:4px 8px;" onclick="gantiKondisi(${index})">Ganti Status</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function gantiKondisi(index) {
+            let data = JSON.parse(localStorage.getItem('dataGudang'));
+            if (data[index].kondisi === 'Normal') {
+                data[index].kondisi = 'Servis';
+            } else if (data[index].kondisi === 'Servis') {
+                data[index].kondisi = 'Rusak';
+            } else {
+                data[index].kondisi = 'Normal';
+            }
+            localStorage.setItem('dataGudang', JSON.stringify(data));
+            muatGudang();
+        }
+
+        window.onload = muatGudang;
+    </script>
 </body>
 </html>

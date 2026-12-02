@@ -6,17 +6,33 @@ function hitungTotal() {
         
         const berat = parseFloat(beratInput.value) || 0;
 
+        // Ambil harga master jika ada, jika tidak pakai default
+        const master = JSON.parse(localStorage.getItem('masterHarga')) || {
+            cuciSetrika: 7000, cuciReguler: 5000, express: 10000,
+            pGreentea: 0, pMolto: 1000, pSakura: 1000
+        };
+
+        // 2. Ambil Harga Layanan
         const layananSelect = document.getElementById('select-layanan');
         let hargaPerKg = 0;
-        if (layananSelect.value === 'cuci-setrika') hargaPerKg = 7000;
-        else if (layananSelect.value === 'cuci-reguler') hargaPerKg = 5000;
-        else if (layananSelect.value === 'express') hargaPerKg = 10000;
+        if (layananSelect.value === 'cuci-setrika') hargaPerKg = master.cuciSetrika;
+        else if (layananSelect.value === 'cuci-reguler') hargaPerKg = master.cuciReguler;
+        else if (layananSelect.value === 'express') hargaPerKg = master.express;
 
+        // 3. Ambil Biaya Parfum
         const parfumSelect = document.getElementById('select-parfum');
         let biayaParfum = 0;
         let namaParfum = 'Green Tea';
-        if (parfumSelect.value === 'molto') { biayaParfum = 1000; namaParfum = 'Molto (+Rp 1.000)'; }
-        else if (parfumSelect.value === 'sakura') { biayaParfum = 1000; namaParfum = 'Sakura (+Rp 1.000)'; }
+        if (parfumSelect.value === 'greentea') {
+            biayaParfum = master.pGreentea;
+            namaParfum = master.pGreentea > 0 ? `Green Tea (+Rp ${master.pGreentea})` : 'Green Tea';
+        } else if (parfumSelect.value === 'molto') {
+            biayaParfum = master.pMolto;
+            namaParfum = `Molto (+Rp ${master.pMolto.toLocaleString()})`;
+        } else if (parfumSelect.value === 'sakura') {
+            biayaParfum = master.pSakura;
+            namaParfum = `Sakura (+Rp ${master.pSakura.toLocaleString()})`;
+        }
 
         const diskonInput = document.getElementById('input-diskon');
         const diskonPersen = parseFloat(diskonInput.value) || 0;
@@ -78,7 +94,7 @@ function simpanDanCetak() {
 
     // 2. Simpan ke daftar riwayat order
     let daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
-    daftar.unshift(dataOrder); // Masukkan data terbaru di paling atas
+    daftar.unshift(dataOrder);
     localStorage.setItem('daftarOrder', JSON.stringify(daftar));
 
     // Pindah ke halaman struk
@@ -91,7 +107,7 @@ function muatDaftarOrder() {
     if (!tbody) return;
 
     const daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
-    tbody.innerHTML = ''; // Kosongkan tabel dulu
+    tbody.innerHTML = '';
 
     if (daftar.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px;">Belum ada order tersimpan.</td></tr>`;
@@ -139,30 +155,20 @@ function siapkanStruk(index) {
     }
 }
 
-// Jalankan saat halaman dimuat
 // Fungsi memperbarui data di Dashboard
 function muatDashboard() {
     const daftar = JSON.parse(localStorage.getItem('daftarOrder')) || [];
-    
-    // Hitung total order
     const totalOrder = daftar.length;
     
-    // Hitung total pendapatan
     let totalPendapatan = 0;
-    // Hitung yang masih diproses
     let diproses = 0;
 
     daftar.forEach(item => {
-        // Bersihkan format "Rp 70.000" menjadi angka 70000
         const angka = parseInt(item.total.replace(/[^0-9]/g, '')) || 0;
         totalPendapatan += angka;
-
-        if (item.status === 'Proses Cuci') {
-            diproses++;
-        }
+        if (item.status === 'Proses Cuci') diproses++;
     });
 
-    // Tampilkan ke elemen HTML jika ada
     const elTotalOrder = document.getElementById('dash-total-order');
     const elPendapatan = document.getElementById('dash-pendapatan');
     const elDiproses = document.getElementById('dash-diproses');
@@ -171,22 +177,10 @@ function muatDashboard() {
     if (elPendapatan) elPendapatan.innerText = 'Rp ' + totalPendapatan.toLocaleString();
     if (elDiproses) elDiproses.innerText = diproses + ' cucian';
 }
+
+// Jalankan saat halaman dimuat
 window.onload = function() {
-    if (document.getElementById('input-berat')) {
-        hitungTotal();
-    }
-    if (document.getElementById('tbody-order')) {
-        muatDaftarOrder();
-    }
-   window.onload = function() {
-    if (document.getElementById('input-berat')) {
-        hitungTotal();
-    }
-    if (document.getElementById('tbody-order')) {
-        muatDaftarOrder();
-    }
-    if (document.getElementById('dash-total-order')) {
-        muatDashboard();
-    }
-}; 
+    if (document.getElementById('input-berat')) hitungTotal();
+    if (document.getElementById('tbody-order')) muatDaftarOrder();
+    if (document.getElementById('dash-total-order')) muatDashboard();
 };

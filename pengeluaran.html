@@ -22,21 +22,21 @@
                 <a href="daftar-order.html" class="menu-item">Daftar Order</a>
                 <a href="pelanggan.html" class="menu-item">Pelanggan</a>
                 <a href="pengeluaran.html" class="menu-item active">Pengeluaran</a>
-                <a href="#" class="menu-item">Tutup Kas</a>
-                <a href="#" class="menu-item">Absensi</a>
+                <a href="tutup-kas.html" class="menu-item">Tutup Kas</a>
+                <a href="absensi.html" class="menu-item">Absensi</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">GUDANG</p>
-                <a href="#" class="menu-item">Stok Barang</a>
-                <a href="#" class="menu-item">Stok Gudang</a>
+                <a href="stok-barang.html" class="menu-item">Stok Barang</a>
+                <a href="stok-gudang.html" class="menu-item">Stok Gudang</a>
             </div>
 
             <div class="menu-group">
                 <p class="menu-title">OWNER</p>
-                <a href="#" class="menu-item">Laporan Owner</a>
-                <a href="#" class="menu-item">Analisis Keuntungan</a>
-                <a href="#" class="menu-item">Pengaturan Harga</a>
+                <a href="laporan-owner.html" class="menu-item">Laporan Owner</a>
+                <a href="analisis-keuntungan.html" class="menu-item">Analisis Keuntungan</a>
+                <a href="pengaturan-harga.html" class="menu-item">Pengaturan Harga</a>
             </div>
 
             <div class="user-profile">
@@ -46,70 +46,45 @@
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA PENGELUARAN -->
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
             <header class="content-header">
-                <h1>Pengeluaran</h1>
+                <h1>Catat Pengeluaran</h1>
             </header>
 
             <div class="order-layout">
                 <!-- FORM INPUT PENGELUARAN -->
                 <section class="form-card">
-                    <form>
-                        <div class="input-group">
-                            <label>Keperluan</label>
-                            <input type="text" placeholder="Contoh: Deterjen cair 10L">
-                        </div>
-                        
-                        <div class="input-group">
-                            <label>Jumlah (Rp)</label>
-                            <input type="number" placeholder="Contoh: 150000">
-                        </div>
-
-                        <div class="input-group">
-                            <label>Kategori</label>
-                            <select>
-                                <option>Bahan</option>
-                                <option>Listrik dan air</option>
-                                <option>Gaji</option>
-                                <option>Lain-lain</option>
-                            </select>
-                        </div>
-
-                        <button type="button" class="btn-save">Simpan</button>
-                    </form>
+                    <h3>Tambah Pengeluaran Baru</h3>
+                    <div class="input-group">
+                        <label>Keterangan / Barang</label>
+                        <input type="text" id="input-ket" placeholder="Contoh: Beli Deterjen Cair 5L">
+                    </div>
+                    <div class="input-group">
+                        <label>Nominal Biaya (Rp)</label>
+                        <input type="number" id="input-biaya" placeholder="Contoh: 150000">
+                    </div>
+                    <div class="input-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="input-tgl-pengeluaran">
+                    </div>
+                    <button type="button" class="btn-save" onclick="simpanPengeluaran()">Simpan Pengeluaran</button>
                 </section>
 
-                <!-- DAFTAR PENGELUARAN HARI INI -->
+                <!-- TABEL RIWAYAT PENGELUARAN -->
                 <section class="table-section">
-                    <div class="expense-header">
-                        <h2>Pengeluaran hari ini: <span class="text-red">Rp 320.000</span></h2>
-                    </div>
+                    <h3>Riwayat Pengeluaran</h3>
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Keperluan</th>
-                                    <th>Kategori</th>
-                                    <th>Jumlah</th>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                    <th>Nominal</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Deterjen cair</td>
-                                    <td><span class="badge badge-info">Bahan</span></td>
-                                    <td class="text-bold">Rp 150.000</td>
-                                </tr>
-                                <tr>
-                                    <td>Token listrik</td>
-                                    <td><span class="badge badge-warning">Listrik dan air</span></td>
-                                    <td class="text-bold">Rp 100.000</td>
-                                </tr>
-                                <tr>
-                                    <td>Plastik kemasan</td>
-                                    <td><span class="badge badge-info">Bahan</span></td>
-                                    <td class="text-bold">Rp 70.000</td>
-                                </tr>
+                            <tbody id="tbody-pengeluaran">
+                                <!-- Dimuat JS -->
                             </tbody>
                         </table>
                     </div>
@@ -118,5 +93,60 @@
         </main>
     </div>
 
+    <script>
+        // Set tanggal hari ini otomatis
+        document.getElementById('input-tgl-pengeluaran').valueAsDate = new Date();
+
+        // Fungsi memuat data
+        function muatPengeluaran() {
+            const tbody = document.getElementById('tbody-pengeluaran');
+            const data = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada pengeluaran.</td></tr>`;
+                return;
+            }
+
+            data.forEach(item => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item.tanggal}</td>
+                        <td>${item.keterangan}</td>
+                        <td class="text-red">Rp ${parseInt(item.biaya).toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Fungsi menyimpan data
+        function simpanPengeluaran() {
+            const ket = document.getElementById('input-ket').value.trim();
+            const biaya = document.getElementById('input-biaya').value.trim();
+            const tgl = document.getElementById('input-tgl-pengeluaran').value;
+
+            if (!ket || !biaya) {
+                alert('Harap isi keterangan dan nominal biaya!');
+                return;
+            }
+
+            const data = JSON.parse(localStorage.getItem('daftarPengeluaran')) || [];
+            data.unshift({
+                keterangan: ket,
+                biaya: biaya,
+                tanggal: tgl
+            });
+
+            localStorage.setItem('daftarPengeluaran', JSON.stringify(data));
+            
+            // Reset form
+            document.getElementById('input-ket').value = '';
+            document.getElementById('input-biaya').value = '';
+            
+            muatPengeluaran();
+        }
+
+        window.onload = muatPengeluaran;
+    </script>
 </body>
 </html>
